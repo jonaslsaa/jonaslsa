@@ -9,9 +9,9 @@ const WORTH = 400;
 const asked = (made: number) => WORTH / Math.sqrt(made);
 
 const BUILDS: { id: Build; name: string; text: string }[] = [
-  { id: "loose", name: "750 bought chips", text: "No fee, but a huge board" },
-  { id: "coarse", name: "One chip of your own", text: "Coarse, 3 µm" },
-  { id: "fine", name: "The same, but finer", text: "Fine, 0.8 µm" },
+  { id: "loose", name: "750 ordinary chips", text: "No fee, but a huge board" },
+  { id: "coarse", name: "One chip you design", text: "Old process, 3 µm" },
+  { id: "fine", name: "The same chip, smaller", text: "Newer, 0.8 µm" },
 ];
 const DIE = { coarse: 2.1, fine: 1.1 }; // mm along one side
 
@@ -211,13 +211,13 @@ const PriceSheet: FC = () => {
   const n = made.toLocaleString("en-US");
   const rows: [string, number, boolean?][] = [
     [
-      (build === "loose" ? "Setting up the machines" : "The chip's fee") +
+      (build === "loose" ? "Setting up the machines" : "Fee for the chip") +
         (made > 1 ? `, shared by ${n}` : ""),
       b.once / made,
       true,
     ],
     [
-      build === "loose" ? "750 chips" : "The chip, cut out and packaged",
+      build === "loose" ? "750 chips" : "The chip itself",
       b.chips,
     ],
     ["Circuit board", b.copper],
@@ -226,11 +226,21 @@ const PriceSheet: FC = () => {
 
   return (
     <figure className={`${s.plate} ${s.price}`}>
+      <div className={s.priceLead}>
+        <h4>
+          One is a job.
+          <br />A thousand is a business.
+        </h4>
+        <p>
+          The first one always costs more than anybody pays. Choose how to build
+          it, then drag the slider to make more of them and see if it pays.
+        </p>
+      </div>
       <div className={s.priceSheet}>
         <header>
           <p>Price sheet</p>
-          <h4>Brain for a lathe</h4>
-          <p>8-bit processor, 3,000 gates, 28 pins</p>
+          <h4>An 8-bit processor</h4>
+          <p>The $400 job from the corkboard. 3,000 gates, 28 legs.</p>
         </header>
         <div className={s.priceBuild}>
           <fieldset>
@@ -311,7 +321,7 @@ const PriceSheet: FC = () => {
             </tbody>
           </table>
           <fieldset className={s.priceTries}>
-            <legend>Versions until it&apos;s right</legend>
+            <legend>Tries until it works</legend>
             {[1, 2, 3, 4].map((v) => (
               <label key={v}>
                 <input
@@ -327,9 +337,9 @@ const PriceSheet: FC = () => {
         </div>
       </div>
       <Caption n={33}>
-        An example, worked out with the price rule planned for the game, in
-        dollars of 2012. If you halve the price, four times as many people buy
-        it.
+        An example with the prices planned for the game, in dollars of 2012. To
+        sell more you have to be cheaper: half the price finds four times as
+        many buyers.
       </Caption>
     </figure>
   );

@@ -12,42 +12,43 @@ const JOBS = [
     title: "Blink one lamp",
     from: "Ruth",
     pays: 15,
-    text: "A crossing light for a model railway. Two transistors and a handful of parts will do, and it's a good first evening.",
+    text: "Ruth needs a crossing light for a model railway. Two transistors and a handful of parts will do it, so it's a good job to start with.",
   },
   {
     at: [35.19, 13.94, 12.44, 28.22],
     title: "Add two numbers",
     from: "Prof. Adeyemi",
     pays: 40,
-    text: "One bit takes nine NAND gates. Get that right once, make it a part, and use it four times.",
+    text: "A calculator made of nothing but NAND gates. One bit takes nine of them. Get that right, turn it into a part, and use it four times.",
   },
   {
     at: [51.28, 18.0, 13.09, 28.89],
     title: "Pump keeps dying",
     from: "Marsh Farm",
     pays: 60,
-    text: "The motor's coil kicks back when you switch it off, and that kills the transistor. One diode fixes it, if you know where it goes.",
+    text: "Every time the pump switches off, its motor sends a jolt back and kills the transistor. One diode fixes it, if you put it in the right place.",
   },
   {
     at: [68.41, 17.72, 13.88, 30.06],
     title: "Rocket club",
     from: "Tomas",
     pays: 220,
-    text: "A height sensor, a transmitter and a battery, and all of it together about as light as an egg.",
+    text: "The club wants to know how high its rocket gets. That takes a height sensor, a transmitter and a battery, all together about as light as an egg.",
   },
   {
     at: [26.84, 47.33, 11.22, 25.06],
     title: "Darkroom timer",
     from: "Ines",
     pays: 75,
-    text: "The digits have to be red, because any other light ruins the photo paper. And you set it in the dark, so make the buttons big.",
+    text: "A clock for developing photos. The digits have to be red, because other light ruins the paper. And it's used in the dark, so make the buttons big.",
   },
   {
     at: [43.91, 49.0, 12.62, 28.33],
-    title: "Brain for a lathe",
+    title: "A computer for a lathe",
+    written: "Brain for a lathe",
     from: "Kowalski Tool",
     pays: 400,
-    text: "An 8-bit processor that keeps going when the voltage drops. Once it works, other workshops will want one too. The sheet below shows what that costs.",
+    text: "A lathe is a machine that shapes metal, and this workshop wants a small computer to run theirs. It has to keep going when the power dips. Other workshops will want one too, so this job can turn into a business.",
   },
 ] as const;
 // The flat drawings of the cards are numbered in the order they were made.
@@ -147,7 +148,9 @@ const Corkboard: FC = () => {
                 <Picture
                   name={`pin-${i}` as PictureName}
                   sizes="(min-width: 900px) 14vw, 30vw"
-                  alt={`${j.title}. Pays $${j.pays}.`}
+                  alt={`${"written" in j ? j.written : j.title}. Pays $${
+                    j.pays
+                  }.`}
                 />
               </button>
             ))}
@@ -161,7 +164,9 @@ const Corkboard: FC = () => {
                 name={`job-${DRAWING[picked]}` as PictureName}
                 sizes="(min-width: 900px) 27rem, 60vw"
                 eager
-                alt={`The card "${job.title}", written by hand and signed ${job.from}. It pays $${job.pays}.`}
+                alt={`The card "${
+                  "written" in job ? job.written : job.title
+                }", written by hand and signed ${job.from}. It pays $${job.pays}.`}
               />
             </div>
             <div className={s.jobText} aria-live="polite">
@@ -175,7 +180,7 @@ const Corkboard: FC = () => {
         )}
       </div>
       <Caption n={32}>
-        Six jobs on the corkboard. Pick one up. None of them expires.
+        Six jobs to begin with. Pick one up and read it.
       </Caption>
     </figure>
   );
@@ -186,25 +191,25 @@ const YEARS: [number, PictureName, string, string][] = [
     1976,
     "p-dip14_open",
     "A ceramic chip with its gold lid open",
-    "Transistors, simple logic and very little memory. Nearly everything is up to you.",
+    "Transistors, simple logic and very little memory. You build nearly everything yourself.",
   ],
   [
     1984,
     "p-dip28",
     "A black memory chip with 28 legs",
-    "Faster logic, and memories that hold a real program.",
+    "Faster logic, and memory big enough for a real program.",
   ],
   [
     1998,
     "p-qfp64",
     "A square controller chip with legs on all four sides",
-    "A whole controller in one chip, with a printed list of its mistakes.",
+    "A whole small computer in one chip. It has bugs, and it comes with a list of them.",
   ],
   [
     2012,
     "p-imu",
     "A small green board with a motion sensor",
-    "Motion sensors, light batteries and tiny motors. You can start with a drone.",
+    "Motion sensors, light batteries and tiny motors. Your first product could be a drone.",
   ],
 ];
 
@@ -213,9 +218,9 @@ const Campaign: FC = () => (
     <header>
       <h3 id="campaign-title">Run your own electronics company</h3>
       <p>
-        The campaign. You start in the garage, in the late seventies, with a
-        corkboard full of jobs. Take one, build something that does it, and sell
-        it. Then find out how to make a thousand.
+        The campaign. You have a garage, a workbench and a corkboard full of
+        jobs. Build what people ask for and get paid. Then take the best thing
+        you&apos;ve made and sell a thousand of them.
       </p>
     </header>
     <Corkboard />
@@ -235,30 +240,30 @@ const Campaign: FC = () => (
         ))}
       </ol>
       <Caption n={34}>
-        You choose the year you start in. It decides what you can buy, and what
-        you have to make yourself.
+        Pick the year you start in. It decides which parts you can buy. The rest
+        you make yourself.
       </Caption>
     </figure>
     <div className={s.planNotes}>
       <div>
         <h4>make it or buy it</h4>
         <p>
-          A finished module saves you days. It also costs more, because somebody
-          else wants to live on it, and it never fits your job exactly.
+          A ready-made module saves you a lot of work. It also costs more, and
+          it never fits the job exactly.
         </p>
       </div>
       <div>
-        <h4>pay for a mistake once</h4>
+        <h4>test before you order</h4>
         <p>
-          Your own chips are ready straight away, there&apos;s no waiting. But
-          every new version costs its fee again. So test it before you order.
+          Having your own chip made costs a fee, and every new version costs it
+          again. A mistake you find on the table is free.
         </p>
       </div>
       <div>
-        <h4>no office work</h4>
+        <h4>or just build</h4>
         <p>
-          Nobody to hire and no broken units coming back in the post. How well
-          it goes depends on what you design.
+          Not in the mood for customers? The open workshop has every part in the
+          cabinet, and nothing in it costs money.
         </p>
       </div>
     </div>
