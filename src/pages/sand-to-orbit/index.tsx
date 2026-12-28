@@ -136,7 +136,20 @@ const SandToOrbit: NextPage = () => {
       <Head>
         <title>Sand to Orbit</title>
         <meta name="description" content={about} />
-        <link rel="icon" href="/favicon.ico" />
+        {["16", "32", "48"].map((n) => (
+          <link
+            key={n}
+            rel="icon"
+            type="image/png"
+            sizes={`${n}x${n}`}
+            href={`/sand-to-orbit/icon/${n}.png`}
+          />
+        ))}
+        <link
+          rel="apple-touch-icon"
+          sizes="180x180"
+          href="/sand-to-orbit/icon/apple-180.png"
+        />
         <link rel="canonical" href={url} />
         <meta name="theme-color" content="#0b0f0d" />
         <meta property="og:type" content="website" />
