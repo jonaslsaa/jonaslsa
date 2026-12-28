@@ -112,7 +112,7 @@ const Orbit: FC = () => {
               }l-10 -9M${CX - 131} ${CY + 60}a13 13 0 0 1 12 -13`}
             />
             <text x={CX - 100} y={CY + 88}>
-              Your ground station
+              Your town
             </text>
             <path d="M84 700V566M84 700H214" className={s.dimension} />
             <text x="92" y="690">
@@ -174,6 +174,10 @@ const Orbit: FC = () => {
           <div>
             <dt>Radio</dt>
             <dd>{seen ? "Receiving" : "Below the horizon"}</dd>
+          </div>
+          <div>
+            <dt>Tank at Marsh Farm</dt>
+            <dd>{seen ? "62 %" : "No contact"}</dd>
           </div>
           <div>
             <dt>Processor</dt>

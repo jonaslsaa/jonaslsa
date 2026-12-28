@@ -317,7 +317,7 @@ const Mystery: FC = () => {
     } ${x} 200 ${x} 262`;
   };
   return (
-    <figure className={s.plate}>
+    <figure id="mystery" className={s.plate}>
       <div className={`${s.gadget} ${s.mystery}`}>
         <svg viewBox="0 0 300 300" aria-hidden>
           <rect

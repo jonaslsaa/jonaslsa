@@ -60,13 +60,6 @@ const SATELLITE = art(
   "............#............|####.####..###..####.####|####.####.#####.####.####|####.######.#.######.####|####.####.#####.####.####|####.####..###..####.####|............#............|..........#####.........."
 );
 const DISH = art("#.....#|##...##|.#####.|..###..|...#...|..###..");
-const BLANK = art(
-  "...............|...............|###############|#.............#|###############|...............|..............."
-);
-const CHIP = art(
-  ".#.#.#.#.#.#.#.|.#.#.#.#.#.#.#.|###############|##.############|###############|.#.#.#.#.#.#.#.|.#.#.#.#.#.#.#."
-);
-
 const noise = (x: number, y: number, z = 0) => {
   const v = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453;
   return v - Math.floor(v);
@@ -149,38 +142,49 @@ const launch: Scene = {
   },
 };
 
-// A line that turns blanks into chips, and counts them.
-const line: Scene = {
+// The town in the evening: the lights go on, and the tank at the farm fills up.
+const HOUSES = [
+  // left, right, top of the wall, height of the roof
+  [27, 37, 25, 5],
+  [39, 53, 21, 0],
+  [55, 61, 15, 9],
+  [63, 74, 25, 5],
+  [76, 82, 28, 3],
+] as const;
+const town: Scene = {
   secs: 9,
   on: (x, y, t) => {
-    const [apart, press] = [24, 30];
-    const run = Math.floor(t * 5.5) * 2;
-    const made = Math.floor((run - press + 8 + apart * 2) / apart);
-    const since = ((run - press + 8) % apart) / apart; // 0 when the press hits
-    const down =
-      since > 0.86 ? (since - 0.86) / 0.14 : since < 0.2 ? 1 - since * 5 : 0;
-    const foot = 10 + Math.round(down * 9);
-    if (x >= press - 9 && x <= press + 9 && y <= foot && y >= foot - 4)
-      return y > foot - 4 || Math.abs(x - press) < 9;
-    if (Math.abs(x - press) <= 3 && y < foot - 4)
-      return Math.abs(x - press) !== 2 && y >= 0;
-    if (y >= 21 && y < 28) {
-      const place = x - run + apart * 40;
-      const at = ((place % apart) + apart) % apart;
-      const middle = x - at + 7;
-      const done = middle > press || (middle > press - 1 && since < 0.2);
-      return sprite(done ? CHIP : BLANK, at, y - 21);
+    if (y >= 34) return y === 34 || (x + y * 2) % 5 === 0;
+    // The tank on its legs, with the water rising inside.
+    if (x >= 3 && x <= 21) {
+      const roof = 7 - Math.floor((9 - Math.abs(x - 12)) / 2);
+      if (y === roof || (y === 7 && x > 3 && x < 21)) return true;
+      if (y >= 7 && y <= 20) {
+        if (x === 4 || x === 20 || y === 20) return true;
+        const level = 19 - Math.min(11, t * 1.5);
+        return x > 5 && x < 19 && y > level && y < 19;
+      }
+      if (y > 20)
+        return [5, 6, 18, 19].includes(x) || (y === 27 && x < 19 && x > 5);
     }
-    if (y === 29 || y === 34) return true;
-    if (y > 29 && y < 34) return (Math.round(x - run) + 900) % 6 === 0;
-    if (y > 34) return x % 28 === 9 || x % 28 === 10;
-    const shown = String(Math.max(0, made)).padStart(4, "0");
-    for (let i = 0; i < 4; i++) {
-      const [dx, dy] = [x - 47 - i * 9, y - 4];
-      const digit = DIGITS[Number(shown[i])];
-      if (digit && inside(digit, dx, dy)) return sprite(digit, dx, dy);
+    for (const [i, [a, b, top, roof]] of HOUSES.entries()) {
+      if (x < a || x > b || y < top - roof) continue;
+      const middle = (a + b) / 2;
+      const slope = top - roof + (Math.abs(x - middle) * roof) / (b - middle);
+      if (y < slope) continue;
+      if (y < top) return y < slope + 1.2;
+      if (x === a || x === b || y === top) return true;
+      // Windows, three dots wide, each with its own time to go on.
+      const [column, row] = [(x - a - 2) % 4, (y - top - 2) % 5];
+      if (x < a + 2 || x > b - 2 || column > 1 || row > 2 || y > 32)
+        return false;
+      const window = Math.floor((x - a - 2) / 4) + (y - top > 6 ? 5 : 0);
+      return t > 0.8 + noise(i, window, 3) * 5.5;
     }
-    return false;
+    // The moon comes up behind it.
+    if (Math.hypot(x - 45, y - (17 - Math.min(9, t * 1.6))) < 4.6)
+      return Math.hypot(x - 47, y - (16 - Math.min(9, t * 1.6))) > 3.9;
+    return y < 20 && noise(x, y, 5) > 0.985;
   },
 };
 
@@ -212,7 +216,7 @@ const pass: Scene = {
     return y < 22 && noise(x, y, 5) > 0.988;
   },
 };
-const SCENES = [title, launch, title, line, title, pass];
+const SCENES = [title, launch, title, town, title, pass];
 const ROUND = SCENES.reduce((sum, x) => sum + x.secs, 0);
 
 const wanted = (x: number, y: number, now: number) => {
@@ -351,7 +355,7 @@ const FlipBoard: FC = () => {
           onPointerMove={stroke}
           onPointerDown={stroke}
           role="img"
-          aria-label="A board of yellow dots that says Coming soon. In between, a rocket takes off, a machine stamps out chips, and a satellite passes over the Earth"
+          aria-label="A board of yellow dots that says Coming soon. In between, a rocket takes off, the lights of a small town go on, and a satellite passes over the Earth"
         />
       </div>
       <Caption n={31}>

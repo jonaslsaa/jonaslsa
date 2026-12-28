@@ -2,8 +2,8 @@ import type { CSSProperties, FC } from "react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Caption, Picture } from "./figures";
 import type { PictureName } from "./pictures";
-import PriceSheet from "./PriceSheet";
 import s from "./sand.module.css";
+import Town from "./Town";
 
 // The cards in the game's own picture: where each hangs, in shares of it, and what the job is about.
 const JOBS = [
@@ -11,44 +11,43 @@ const JOBS = [
     at: [21.66, 17.39, 10.66, 26.67],
     title: "Blink one lamp",
     from: "Ruth",
-    pays: 15,
-    text: "Ruth needs a crossing light for a model railway. Two transistors and a handful of parts will do it, so it's a good job to start with.",
+    limit: "Budget $15",
+    text: "Ruth needs a crossing light for a model railway. Two transistors and a handful of parts will do it, so it's a good job to start with. The parts can cost $15.",
   },
   {
     at: [35.19, 13.94, 12.44, 28.22],
     title: "Add two numbers",
     from: "Prof. Adeyemi",
-    pays: 40,
-    text: "A calculator made of nothing but NAND gates. One bit takes nine of them. Get that right, turn it into a part, and use it four times.",
+    limit: "Budget $40",
+    text: "The school has $40 for a calculator made of nothing but NAND gates. One bit takes nine of them. Get that right, turn it into a part, and use it four times.",
   },
   {
     at: [51.28, 18.0, 13.09, 28.89],
     title: "Pump keeps dying",
     from: "Marsh Farm",
-    pays: 60,
+    limit: "Budget $60",
     text: "Every time the pump switches off, its motor sends a jolt back and kills the transistor. One diode fixes it, if you put it in the right place.",
   },
   {
     at: [68.41, 17.72, 13.88, 30.06],
     title: "Rocket club",
     from: "Tomas",
-    pays: 220,
-    text: "The club wants to know how high its rocket gets. That takes a height sensor, a transmitter and a battery, all together about as light as an egg.",
+    limit: "At most 60 grams",
+    text: "The club wants to know how high its rocket gets. That takes a height sensor, a transmitter and a battery, and all of it together can weigh 60 grams. That's about as much as an egg.",
   },
   {
     at: [26.84, 47.33, 11.22, 25.06],
     title: "Darkroom timer",
     from: "Ines",
-    pays: 75,
-    text: "A clock for developing photos. The digits have to be red, because other light ruins the paper. And it's used in the dark, so make the buttons big.",
+    limit: "No limit",
+    text: "A clock for developing photos. The digits have to be red, because other light ruins the paper. And it's used in the dark, so make the buttons big. This job has no limit, so use any parts you like.",
   },
   {
     at: [43.91, 49.0, 12.62, 28.33],
     title: "A computer for a lathe",
-    written: "Brain for a lathe",
     from: "Kowalski Tool",
-    pays: 400,
-    text: "A lathe is a machine that shapes metal, and this workshop wants a small computer to run theirs. It has to keep going when the power dips. Other workshops will want one too, so this job can turn into a business.",
+    limit: "Budget $400",
+    text: "A lathe is a machine that shapes metal, and this workshop wants a small computer to run theirs. There's $400 for it, and it has to keep going when the power dips.",
   },
 ] as const;
 // The flat drawings of the cards are numbered in the order they were made.
@@ -148,9 +147,7 @@ const Corkboard: FC = () => {
                 <Picture
                   name={`pin-${i}` as PictureName}
                   sizes="(min-width: 900px) 14vw, 30vw"
-                  alt={`${"written" in j ? j.written : j.title}. Pays $${
-                    j.pays
-                  }.`}
+                  alt={`${j.title}. ${j.limit}.`}
                 />
               </button>
             ))}
@@ -164,9 +161,7 @@ const Corkboard: FC = () => {
                 name={`job-${DRAWING[picked]}` as PictureName}
                 sizes="(min-width: 900px) 27rem, 60vw"
                 eager
-                alt={`The card "${
-                  "written" in job ? job.written : job.title
-                }", written by hand and signed ${job.from}. It pays $${job.pays}.`}
+                alt={`The card "${job.title}", written by hand and signed ${job.from}. ${job.limit}.`}
               />
             </div>
             <div className={s.jobText} aria-live="polite">
@@ -180,7 +175,8 @@ const Corkboard: FC = () => {
         )}
       </div>
       <Caption n={32}>
-        Six jobs to begin with. Pick one up and read it.
+        Six jobs to begin with. Pick one up and read it. In red is what holds
+        you back: some money, some weight, or nothing at all.
       </Caption>
     </figure>
   );
@@ -209,22 +205,51 @@ const YEARS: [number, PictureName, string, string][] = [
     2012,
     "p-imu",
     "A small green board with a motion sensor",
-    "Motion sensors, light batteries and tiny motors. Your first product could be a drone.",
+    "Motion sensors, light batteries and tiny motors. A drone you build yourself can fly.",
   ],
 ];
+
+const OWN = [
+  ["a computer", "Your own processor, with memory and a program."],
+  ["a console", "Add a screen and buttons, and write a game for it."],
+  ["a robot", "Your board gets motors, and your program drives them."],
+  [
+    "a satellite",
+    "At the end it passes over the town and talks to what you built down there.",
+  ],
+] as const;
 
 const Campaign: FC = () => (
   <section id="campaign" className={s.plan} aria-labelledby="campaign-title">
     <header>
-      <h3 id="campaign-title">Run your own electronics company</h3>
+      <h3 id="campaign-title">A town that runs on what you build</h3>
       <p>
-        The campaign. You have a garage, a workbench and a corkboard full of
-        jobs. Build what people ask for and get paid. Then take the best thing
-        you&apos;ve made and sell a thousand of them.
+        The campaign. Your workshop is in a small town, and people come to you
+        with jobs. They say what they need, and how you do it is up to you. What
+        you build stays in the town, and people live with it.
       </p>
     </header>
     <Corkboard />
-    <PriceSheet />
+    <Town />
+    <div className={s.ownThing}>
+      <h4>And one big project of your own</h4>
+      <ol>
+        {OWN.map(([title, text]) => (
+          <li key={title}>
+            <strong>{title}</strong>
+            <p>
+              {text}
+              {title === "a satellite" && (
+                <>
+                  {" "}
+                  <a href="#orbit">See it up there</a>
+                </>
+              )}
+            </p>
+          </li>
+        ))}
+      </ol>
+    </div>
     <figure className={`${s.plate} ${s.years}`}>
       <ol>
         {YEARS.map(([year, name, alt, text]) => (
@@ -240,7 +265,7 @@ const Campaign: FC = () => (
         ))}
       </ol>
       <Caption n={34}>
-        Pick the year you start in. It decides which parts you can buy. The rest
+        Pick the year you start in. It decides which parts there are. The rest
         you make yourself.
       </Caption>
     </figure>
@@ -248,22 +273,23 @@ const Campaign: FC = () => (
       <div>
         <h4>make it or buy it</h4>
         <p>
-          A ready-made module saves you a lot of work. It also costs more, and
-          it never fits the job exactly.
+          A ready-made module saves you a lot of work. It also takes more out of
+          the budget, and it never fits the job exactly.
         </p>
       </div>
       <div>
-        <h4>test before you order</h4>
+        <h4>strange devices</h4>
         <p>
-          Having your own chip made costs a fee, and every new version costs it
-          again. A mistake you find on the table is free.
+          Now and then somebody brings in a device without any papers. Work out
+          its trick, and you can use it in your own designs.{" "}
+          <a href="#mystery">Try one</a>
         </p>
       </div>
       <div>
         <h4>or just build</h4>
         <p>
-          Not in the mood for customers? The open workshop has every part in the
-          cabinet, and nothing in it costs money.
+          No jobs today? In the open workshop there&apos;s no year and no
+          budget, and every part is in the cabinet.
         </p>
       </div>
     </div>

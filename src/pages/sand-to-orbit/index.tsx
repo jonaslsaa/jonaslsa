@@ -81,7 +81,7 @@ const chapters: Entry[] = [
   },
   { id: "chips", title: "Your own chips", text: "Down to a single gate" },
   { id: "machines", title: "Machines", text: "Things that drive and fly" },
-  { id: "soon", title: "Coming soon", text: "A company, a radio, an orbit" },
+  { id: "soon", title: "Coming soon", text: "A town, a radio, an orbit" },
 ];
 
 const Chapter: FC<{

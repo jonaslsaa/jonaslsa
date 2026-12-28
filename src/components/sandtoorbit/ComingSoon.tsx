@@ -77,8 +77,8 @@ const ComingSoon: FC<{ n: number }> = ({ n }) => (
         <div>
           <h4>ten minutes at a time</h4>
           <p>
-            Your ground station only hears the satellite while it&apos;s above
-            the horizon. Then you wait for the next time round.
+            The town only hears the satellite while it&apos;s above the horizon.
+            Then you wait for the next time round.
           </p>
         </div>
         <div>
