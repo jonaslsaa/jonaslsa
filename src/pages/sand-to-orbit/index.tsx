@@ -14,11 +14,11 @@ import {
   Plate,
 } from "../../components/sandtoorbit/figures";
 import LiveCircuit from "../../components/sandtoorbit/LiveCircuit";
-import Ready from "../../components/sandtoorbit/Ready";
 import Orbit from "../../components/sandtoorbit/Orbit";
 import Organ from "../../components/sandtoorbit/Organ";
 import PartsBench from "../../components/sandtoorbit/PartsBench";
 import Shelf from "../../components/sandtoorbit/Shelf";
+import Speed from "../../components/sandtoorbit/Speed";
 import {
   HeatWipe,
   LightButton,
@@ -240,8 +240,8 @@ const SandToOrbit: NextPage = () => {
                   <dd>34</dd>
                 </div>
                 <div>
-                  <dt>Speed of a processor made of single gates</dt>
-                  <dd>millions of clocks a second</dd>
+                  <dt>Speed of an 8-bit processor made of single gates</dt>
+                  <dd>51 million clocks a second</dd>
                 </div>
                 <div>
                   <dt>How far you can go back in time</dt>
@@ -336,7 +336,7 @@ const SandToOrbit: NextPage = () => {
                 </p>
               </Note>
             </div>
-            <Ready />
+            <Speed />
           </Chapter>
 
           <Chapter
@@ -840,9 +840,9 @@ const SandToOrbit: NextPage = () => {
               </Note>
               <Note title="and it's fast">
                 <p>
-                  A processor made of single gates runs at millions of clocks a
-                  second. If one path is too long, you see the late signal
-                  arrive.
+                  An 8-bit processor made of single gates reaches 51 million
+                  clocks a second. If one path is too long, you see the late
+                  signal arrive.
                 </p>
               </Note>
             </div>
