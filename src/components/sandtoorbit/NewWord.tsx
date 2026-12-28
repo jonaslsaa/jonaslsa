@@ -165,8 +165,8 @@ const NewWord: FC = () => {
       <header>
         <h3 id="words-title">Your processor learns a new word</h3>
         <p>
-          An instruction is like a word it understands. Teach it one you came up
-          with, and your old programs already use it. The C compiler finds the
+          An instruction is like a word your processor understands. Teach it one
+          you came up with, and your old programs already use it. The C compiler finds the
           places where the new one does the same job, checks that the result is
           the same, and puts it in by itself.
         </p>
