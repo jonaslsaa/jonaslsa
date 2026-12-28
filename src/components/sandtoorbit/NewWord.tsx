@@ -163,12 +163,12 @@ const NewWord: FC = () => {
       aria-labelledby="words-title"
     >
       <header>
-        <h3 id="words-title">Your processor learns a new word</h3>
+        <h3 id="words-title">Make up your own instructions</h3>
         <p>
-          An instruction is like a word your processor understands. Teach it one
-          you came up with, and your old programs already use it. The C compiler finds the
-          places where the new one does the same job, checks that the result is
-          the same, and puts it in by itself.
+          Add one you came up with to your processor, and your old programs
+          already use it. The C compiler finds the places where the new one does
+          the same job, checks that the result is the same, and puts it in by
+          itself.
         </p>
       </header>
       <figure className={`${s.plate} ${s.words}`}>

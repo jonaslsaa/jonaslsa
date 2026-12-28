@@ -687,9 +687,9 @@ const SandToOrbit: NextPage = () => {
             <div className={s.ways}>
               <Note title="your own processor">
                 <p>
-                  Build one out of gates and invent its instructions. Fill in a
-                  table that says what each of them does, and the assembler and
-                  the C compiler work for it.
+                  Build one out of gates and decide which instructions it knows.
+                  Fill in a table that says what each of them does, and the
+                  assembler and the C compiler work for it.
                 </p>
                 <p>
                   It really runs on your gates. If one of them is too slow, the
