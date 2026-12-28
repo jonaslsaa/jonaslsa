@@ -1,6 +1,8 @@
 import type { FC } from "react";
 import { useEffect, useRef, useState } from "react";
+import { useOnScreen } from "./hooks";
 import { Caption, Picture } from "./figures";
+import { useDemo } from "./demo";
 import s from "./sand.module.css";
 
 // The eight resistors in the picture, and where their gold pads lie in it, in shares of its width.
@@ -20,9 +22,15 @@ const Organ: FC = () => {
   const audio = useRef<AudioContext | null>(null);
   const [pressed, setPressed] = useState<number | null>(null);
   const [drawing, setDrawing] = useState(false);
+  const { ref, visible } = useOnScreen<HTMLDivElement>();
+  const hands = useDemo(visible, [
+    ...PADS.map((_, i): [number, () => void] => [i * 170, () => setPressed(i)]),
+    [PADS.length * 170, () => setPressed(null)],
+  ]);
   useEffect(() => () => void audio.current?.close(), []);
 
   const play = (i: number) => {
+    hands();
     const pad = PADS[i];
     if (!pad) return;
     const ctx = (audio.current ??= new AudioContext());
@@ -51,7 +59,7 @@ const Organ: FC = () => {
 
   return (
     <figure className={`${s.plate} ${s.bleed}`}>
-      <div className={s.organStage}>
+      <div ref={ref} className={s.organStage}>
         <div className={s.frame}>
           <Picture
             name="organ-parts"
@@ -95,8 +103,8 @@ const Organ: FC = () => {
         </button>
       </div>
       <Caption n={4}>
-        An organ out of two transistors. Press the gold pads, they play. In the
-        game the note comes from the circuit itself: change a resistor and
+        An organ out of two transistors. Press the gold pads, and they play. In
+        the game the note comes from the circuit itself: change a resistor and
         it&apos;s out of tune.
       </Caption>
     </figure>

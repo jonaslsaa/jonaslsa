@@ -2,6 +2,7 @@ import type { FC, FormEvent, KeyboardEvent } from "react";
 import { useEffect, useRef, useState } from "react";
 import { Caption, Picture } from "./figures";
 import { useFrames, useOnScreen, useReducedMotion } from "./hooks";
+import { free, take, useDemo } from "./demo";
 import s from "./sand.module.css";
 
 /* ---- radio ---- */
@@ -17,6 +18,7 @@ const PAUSE = 0.55; // seconds of silence that end a letter
 const SPEED = 62; // how fast the paper runs, steps a second
 // Somebody else is on the air until you press the key: "CQ" means "hello, anyone?"
 const CALL = "-.-. --.-  ".split("");
+const CALLS = 2; // then they give up and listen
 
 const Radio: FC = () => {
   const calm = useReducedMotion();
@@ -74,12 +76,17 @@ const Radio: FC = () => {
     const g = c?.getContext("2d");
     if (!c || !g) return;
     k.now += dt;
-    if (!yours && k.now > k.next) {
+    // A new call waits until nothing else on the page is showing itself.
+    const fresh = k.call % (CALL.length * 2) === 0;
+    if (!yours && k.now > k.next && fresh && !free()) k.next = k.now + 1.5;
+    if (!yours && k.now > k.next && k.call < CALL.length * 2 * CALLS) {
+      if (fresh) take(4600);
       const sign = CALL[Math.floor(k.call / 2) % CALL.length] ?? " ";
       const start = k.call % 2 === 0;
       if (sign === " ") {
-        k.next = k.now + 0.45;
         k.call += 2;
+        // After a whole call they listen for a while.
+        k.next = k.now + (k.call % (CALL.length * 2) === 0 ? 5 : 0.45);
       } else {
         turn(start);
         k.next = k.now + (start ? (sign === "." ? 0.12 : 0.34) : 0.13);
@@ -197,7 +204,6 @@ const ANSWERS: Record<string, string[]> = {
 const CHOICES = ["files", "read notes", "run ball"];
 
 const System: FC = () => {
-  const calm = useReducedMotion();
   const { ref, visible } = useOnScreen<HTMLDivElement>();
   const [lines, setLines] = useState<string[]>([
     "64 KB memory, all fine",
@@ -205,7 +211,6 @@ const System: FC = () => {
     "Ready.",
   ]);
   const [typed, setTyped] = useState("");
-  const begun = useRef(false);
 
   const run = (text: string) => {
     const word = text.trim().toLowerCase();
@@ -214,26 +219,15 @@ const System: FC = () => {
       : [];
     setLines((l) => [...l, `> ${text.slice(0, 22)}`, ...answer].slice(-9));
     setTyped("");
-    begun.current = true;
   };
-  const start = useRef(run);
-  useEffect(() => {
-    start.current = run;
-  });
   // The first command types itself.
-  useEffect(() => {
-    if (!visible || calm || begun.current) return;
-    let n = 0;
-    const id = setInterval(() => {
-      if (begun.current) return clearInterval(id);
-      n++;
-      if (n <= 5) setTyped("files".slice(0, n));
-      if (n < 8) return;
-      clearInterval(id);
-      start.current("files");
-    }, 150);
-    return () => clearInterval(id);
-  }, [visible, calm]);
+  const hands = useDemo(visible, [
+    ...Array.from("files", (_, n): [number, () => void] => [
+      n * 150,
+      () => setTyped("files".slice(0, n + 1)),
+    ]),
+    [1050, () => run("files")],
+  ]);
 
   return (
     <figure className={s.plate}>
@@ -245,6 +239,7 @@ const System: FC = () => {
           <form
             onSubmit={(e: FormEvent) => {
               e.preventDefault();
+              hands();
               run(typed);
             }}
           >
@@ -254,7 +249,7 @@ const System: FC = () => {
               <input
                 value={typed}
                 onChange={(e) => {
-                  begun.current = true;
+                  hands();
                   setTyped(e.target.value);
                 }}
                 maxLength={22}
@@ -267,7 +262,14 @@ const System: FC = () => {
         </div>
         <div className={s.systemKeys}>
           {CHOICES.map((c) => (
-            <button key={c} type="button" onClick={() => run(c)}>
+            <button
+              key={c}
+              type="button"
+              onClick={() => {
+                hands();
+                run(c);
+              }}
+            >
               {c}
             </button>
           ))}
@@ -305,10 +307,18 @@ const measure = (a: number, b: number) => {
 const Mystery: FC = () => {
   const [tips, setTips] = useState<number[]>([]);
   const [open, setOpen] = useState(false);
+  const { ref, visible } = useOnScreen<HTMLDivElement>();
+  const hands = useDemo(visible, [
+    [0, () => setTips([0])],
+    [900, () => setTips([0, 1])],
+    [3600, () => setTips([])],
+  ]);
   const [red, black] = tips;
   const both = red !== undefined && black !== undefined;
-  const touch = (i: number) =>
+  const touch = (i: number) => {
+    hands();
     setTips((t) => (t.length === 1 && t[0] !== i ? [...t, i] : [i]));
+  };
   const lead = (i: number | undefined, x: number) => {
     const post = i === undefined ? undefined : POSTS[i];
     if (!post) return "";
@@ -318,7 +328,7 @@ const Mystery: FC = () => {
   };
   return (
     <figure id="mystery" className={s.plate}>
-      <div className={`${s.gadget} ${s.mystery}`}>
+      <div ref={ref} className={`${s.gadget} ${s.mystery}`}>
         <svg viewBox="0 0 300 300" aria-hidden>
           <rect
             x="30"

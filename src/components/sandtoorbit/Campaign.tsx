@@ -2,6 +2,8 @@ import type { CSSProperties, FC } from "react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Caption, Picture } from "./figures";
 import type { PictureName } from "./pictures";
+import { useDemo } from "./demo";
+import { useOnScreen } from "./hooks";
 import s from "./sand.module.css";
 import Town from "./Town";
 
@@ -55,6 +57,13 @@ const DRAWING = [0, 1, 2, 5, 3, 4];
 
 const Corkboard: FC = () => {
   const [picked, setPicked] = useState<number | null>(null);
+  const [lifted, setLifted] = useState(false);
+  const [used, setUsed] = useState(false);
+  const { ref, visible } = useOnScreen<HTMLDivElement>();
+  const hands = useDemo(visible, [
+    [0, () => setLifted(true)],
+    [900, () => setLifted(false)],
+  ]);
   const cards = useRef<(HTMLButtonElement | null)[]>([]);
   const sheet = useRef<HTMLDivElement>(null);
   const back = useRef<HTMLButtonElement>(null);
@@ -114,7 +123,7 @@ const Corkboard: FC = () => {
   const job = picked === null ? null : JOBS[picked];
   return (
     <figure className={`${s.plate} ${s.bleed}`}>
-      <div className={s.cork} data-picked={picked !== null}>
+      <div ref={ref} className={s.cork} data-picked={picked !== null}>
         <div className={s.corkRow}>
           <div className={s.corkScene}>
             <Picture
@@ -138,11 +147,17 @@ const Corkboard: FC = () => {
                   } as CSSProperties
                 }
                 data-away={picked === i}
+                data-lifted={lifted && i === 0}
                 aria-pressed={picked === i}
                 onPointerEnter={() => {
                   new Image().src = `/sand-to-orbit/pic/job-${DRAWING[i]}-512.avif`;
                 }}
-                onClick={() => (picked === i ? putBack() : setPicked(i))}
+                onClick={() => {
+                  hands();
+                  setUsed(true);
+                  if (picked === i) putBack();
+                  else setPicked(i);
+                }}
               >
                 <Picture
                   name={`pin-${i}` as PictureName}
@@ -153,6 +168,11 @@ const Corkboard: FC = () => {
             ))}
           </div>
         </div>
+        {!used && (
+          <span className={s.hint} aria-hidden>
+            Pick a card up
+          </span>
+        )}
         {job && picked !== null && (
           <div className={s.job}>
             <div ref={sheet} className={s.jobCard}>
@@ -175,8 +195,8 @@ const Corkboard: FC = () => {
         )}
       </div>
       <Caption n={33}>
-        Six jobs to begin with. Pick one up and read it. In red is what holds
-        you back: some money, some weight, or nothing at all.
+        Six jobs to begin with. In red is what holds you back: some money, some
+        weight, or nothing at all.
       </Caption>
     </figure>
   );
@@ -265,8 +285,8 @@ const Campaign: FC = () => (
         ))}
       </ol>
       <Caption n={35}>
-        Pick the year you start in. It decides which parts there are. The rest
-        you make yourself.
+        In the game you pick the year you start in, and it decides which parts
+        there are. The rest you make yourself.
       </Caption>
     </figure>
     <div className={s.planNotes}>

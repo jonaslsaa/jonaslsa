@@ -132,6 +132,11 @@ const ChipDive: FC = () => {
             </figcaption>
           </figure>
         ))}
+        {!calm && depth === 0 && (
+          <span className={s.hint} data-scroll aria-hidden>
+            Keep scrolling, it goes deeper
+          </span>
+        )}
         <div className={s.depth} aria-hidden>
           {DEPTHS.map((d, i) => (
             <span

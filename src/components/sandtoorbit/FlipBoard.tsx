@@ -2,6 +2,7 @@ import type { FC, PointerEvent } from "react";
 import { useEffect, useRef } from "react";
 import { Caption } from "./figures";
 import { useFrames, useOnScreen, useReducedMotion } from "./hooks";
+import { useDemo } from "./demo";
 import s from "./sand.module.css";
 
 // A flip-dot board: every dot is a disc that is yellow on one side and turns over with a click.
@@ -327,10 +328,22 @@ const FlipBoard: FC = () => {
     }
   });
 
+  const hands = useDemo(
+    visible,
+    Array.from({ length: 40 }, (_, i): [number, () => void] => [
+      2500 + i * 28,
+      () => brush(6 + i * 1.85, 19 + Math.sin(i / 5) * 11),
+    ])
+  );
   const stroke = (e: PointerEvent<HTMLCanvasElement>) => {
     const box = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - box.left) / box.width) * COLS - 0.5;
-    const y = ((e.clientY - box.top) / box.height) * ROWS - 0.5;
+    hands();
+    brush(
+      ((e.clientX - box.left) / box.width) * COLS - 0.5,
+      ((e.clientY - box.top) / box.height) * ROWS - 0.5
+    );
+  };
+  const brush = (x: number, y: number) => {
     const b = board.current;
     const reach = 2.6;
     for (let j = Math.ceil(y - reach); j <= y + reach; j++)

@@ -100,6 +100,11 @@ const ConsoleTurn: FC = () => {
           alt="A game console on one circuit board: cartridge, colour screen, speaker, four chips, a steering cross and two big buttons"
         />
         {!calm && <canvas ref={canvas} aria-hidden />}
+        {!calm && note === 0 && (
+          <span className={s.hint} data-scroll aria-hidden>
+            Keep scrolling, it turns
+          </span>
+        )}
         <ol className={s.turnNotes}>
           {NOTES.map((x, i) => (
             <li key={x.title} data-on={calm || i === note}>

@@ -1,6 +1,8 @@
 import type { FC } from "react";
 import { useEffect, useState } from "react";
 import { Caption } from "./figures";
+import { useOnScreen } from "./hooks";
+import { useDemo } from "./demo";
 import s from "./sand.module.css";
 
 // A small processor with four registers. The program on the page is the one it really runs,
@@ -138,6 +140,8 @@ const WORDS = [
 const NewWord: FC = () => {
   const [words, setWords] = useState([false, false]);
   const [same, setSame] = useState<number | null>(null);
+  const { ref: keys, visible } = useOnScreen<HTMLDivElement>();
+  const hands = useDemo(visible, [[600, () => setWords([true, false])]]);
   const [smaller = false, keep = false] = words;
   const program = compile(smaller, keep);
   const { result, went } = run(program, A, B);
@@ -145,6 +149,7 @@ const NewWord: FC = () => {
   const covered = (i: number) =>
     (smaller && i === 2) || (keep && (i === 4 || i === 5));
   const turn = (i: number) => {
+    hands();
     setWords(words.map((w, k) => (k === i ? !w : w)));
     setSame(null);
   };
@@ -172,7 +177,7 @@ const NewWord: FC = () => {
         </p>
       </header>
       <figure className={`${s.plate} ${s.words}`}>
-        <div className={s.wordKeys}>
+        <div ref={keys} className={s.wordKeys}>
           {WORDS.map(({ name, title, text }, i) => (
             <button
               key={name}

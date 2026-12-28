@@ -2,6 +2,7 @@ import type { FC } from "react";
 import { useRef, useState } from "react";
 import { Caption } from "./figures";
 import { useFrames, useOnScreen, useReducedMotion } from "./hooks";
+import { useDemo } from "./demo";
 import s from "./sand.module.css";
 
 const LIMIT = 0.03;
@@ -57,6 +58,13 @@ const LiveCircuit: FC = () => {
   const dots = useRef<SVGPathElement>(null);
   const drift = useRef(0);
 
+  const hands = useDemo(
+    visible,
+    [10, 9, 8, 9, 10, 11].map((to, i) => [
+      i * 260 + (i > 2 ? 500 : 0),
+      () => setStep(to),
+    ])
+  );
   const ohms = STEPS[step] ?? 330;
   const amps = burnt ? 0 : solve(supply, ohms);
   const share = amps / LIMIT;
@@ -118,7 +126,12 @@ const LiveCircuit: FC = () => {
 
   return (
     <figure className={s.plate}>
-      <div ref={ref} className={s.circuit}>
+      <div
+        ref={ref}
+        onPointerDownCapture={hands}
+        onKeyDownCapture={hands}
+        className={s.circuit}
+      >
         <svg
           viewBox="0 0 760 360"
           role="img"

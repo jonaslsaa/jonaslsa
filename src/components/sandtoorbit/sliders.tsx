@@ -2,6 +2,8 @@ import type { CSSProperties, FC } from "react";
 import { useState } from "react";
 import { Caption, Picture } from "./figures";
 import type { PictureName } from "./pictures";
+import { useDemo } from "./demo";
+import { useOnScreen } from "./hooks";
 import s from "./sand.module.css";
 
 /** The same board twice, once in colours of heat. The line between them can be dragged. */
@@ -111,10 +113,19 @@ export const Overload: FC = () => {
 /** Two pictures from the same camera: the button up, and held down. */
 export const LightButton: FC = () => {
   const [down, setDown] = useState(false);
-  const hold = (on: boolean) => () => setDown(on);
+  const { ref, visible } = useOnScreen<HTMLButtonElement>();
+  const hands = useDemo(visible, [
+    [0, () => setDown(true)],
+    [900, () => setDown(false)],
+  ]);
+  const hold = (on: boolean) => () => {
+    if (on) hands();
+    setDown(on);
+  };
   return (
     <figure className={s.plate}>
       <button
+        ref={ref}
         type="button"
         className={`${s.frame} ${s.press}`}
         data-down={down}
