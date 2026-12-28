@@ -71,7 +71,7 @@ const ComingSoon: FC<{ n: number }> = ({ n }) => (
           <h4>a way up</h4>
           <p>
             Your board has to survive the ride first. It shakes, it&apos;s loud,
-            and a joint you soldered in a hurry won&apos;t make it.
+            and a clip that never came off on the table might come off now.
           </p>
         </div>
         <div>

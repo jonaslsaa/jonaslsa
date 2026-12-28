@@ -561,8 +561,7 @@ const SandToOrbit: NextPage = () => {
             lead={
               <p>
                 When a circuit works, make it last. Take a bare board, pull it
-                to size, solder the parts on and lay copper tracks from leg to
-                leg.
+                to size, put the parts on and lay copper tracks from leg to leg.
               </p>
             }
           >
@@ -775,7 +774,7 @@ const SandToOrbit: NextPage = () => {
                 name="notebook"
                 sizes="60vw"
                 n="25 h"
-                caption="The lab book and the soldering iron."
+                caption="The lab book. Nobody gets to borrow it."
                 alt="A lab book, a soldering station and a reel of solder"
               />
             </Shelf>

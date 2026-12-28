@@ -199,7 +199,7 @@ const ANSWERS: Record<string, string[]> = {
   ],
   "run ball": ["Two programs at once?", "Not yet. See notes."],
   "run hello": ["Hello!"],
-  time: ["No clock on this board", "yet. Solder one on."],
+  time: ["No clock on this board", "yet. Put one on it."],
 };
 const CHOICES = ["files", "read notes", "run ball"];
 
