@@ -651,6 +651,7 @@
   .hero h1 { font-size: 15.1vw; margin-top: -0.7em; }
   .heroFoot { grid-template-columns: 1fr; }
   .watch, .download { flex: 1 1 auto; justify-content: center; }
+  .download { order: 1; }
   .heroMeta { justify-self: start; }
   .contents, .circuit, .pair, .speed header, .speedBig, .heat, .overload, .whyRow, .boardPair, .cadFoot, .controlRow, .ways, .screens, .chain, .plan > header, .planNotes, .three, .townWork, .wordKeys, .wordSheets, .wordSums, .orbitSheet { grid-template-columns: minmax(0, 1fr); }
   .head { grid-template-columns: minmax(0, 1fr); padding-right: 0; }

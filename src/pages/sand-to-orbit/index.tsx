@@ -185,14 +185,14 @@ const SandToOrbit: NextPage = () => {
               own chip.
             </p>
             <div className={s.actions}>
+              <button type="button" className={s.download} disabled>
+                Coming soon
+              </button>
               <button type="button" className={s.watch} onClick={watch}>
                 <svg viewBox="0 0 16 16" aria-hidden>
                   <path d="M3 1.5v13l11-6.5z" />
                 </svg>
                 Watch the trailer
-              </button>
-              <button type="button" className={s.download} disabled>
-                Coming soon
               </button>
             </div>
             <p className={s.heroMeta}>A native Mac game</p>
@@ -918,14 +918,14 @@ const SandToOrbit: NextPage = () => {
         <footer className={s.foot}>
           <p className={s.footTitle}>Sand to Orbit</p>
           <div className={s.actions}>
+            <button type="button" className={s.download} disabled>
+              Coming soon
+            </button>
             <button type="button" className={s.watch} onClick={watch}>
               <svg viewBox="0 0 16 16" aria-hidden>
                 <path d="M3 1.5v13l11-6.5z" />
               </svg>
               Watch the trailer
-            </button>
-            <button type="button" className={s.download} disabled>
-              Coming soon
             </button>
           </div>
           <details>
