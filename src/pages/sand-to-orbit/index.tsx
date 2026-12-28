@@ -740,9 +740,9 @@ const SandToOrbit: NextPage = () => {
               />
               <figure className={s.plate}>
                 <Clip
-                  file="c-leds"
-                  still="s-c-leds"
-                  sizes="60vw"
+                  file="c-count"
+                  still="s-c-count"
+                  sizes="110vw"
                   alt="Five LEDs on a breadboard counting in binary"
                 />
                 <Caption n="25 d">Counting in ones and zeros.</Caption>
