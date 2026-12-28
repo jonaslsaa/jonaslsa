@@ -26,6 +26,7 @@ const Home: NextPage = () => {
             <ProjectLink bold link="https://smartlinks.jonaslsa.com/" title="Smartlinks - JavaScript programs as URLs" />
             <ProjectLink bold link="https://slipstream.jonaslsa.com/" title="Slipstream - Media streaming for macOS" />
             <ProjectLink bold link="/blip/" title="Blip - Real-time police incidents" />
+            <ProjectLink bold link="/sand-to-orbit" title="Sand to Orbit - Electronics workshop game" />
             <ProjectLink link="s/" title="URL Shortener" />
             <ProjectLink link="paste/" title="Pastebin" />
             <ProjectLink link="https://github.com/jonaslsaa/multure-cms/" title="Multure - AI managed News CMS" />
