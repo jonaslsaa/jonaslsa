@@ -157,14 +157,18 @@ const NewWord: FC = () => {
   }, [changed, smaller, keep]);
 
   return (
-    <section id="words" className={s.plan} aria-labelledby="words-title">
+    <section
+      id="words"
+      className={`${s.plan} ${s.word}`}
+      aria-labelledby="words-title"
+    >
       <header>
         <h3 id="words-title">Your processor learns a new word</h3>
         <p>
-          You&apos;ve designed your own processor. An instruction is like a word
-          it understands, and now you teach it one you came up with. Your old
-          programs already use it. The compiler, which turns your C into
-          instructions, finds the places where the new one does the same job.
+          An instruction is like a word it understands. Teach it one you came up
+          with, and your old programs already use it. The C compiler finds the
+          places where the new one does the same job, checks that the result is
+          the same, and puts it in by itself.
         </p>
       </header>
       <figure className={`${s.plate} ${s.words}`}>
@@ -248,7 +252,7 @@ const NewWord: FC = () => {
               : `Only ${same.toLocaleString("en-US")} of 65,536 pairs agree.`}
           </p>
         </div>
-        <Caption n={35}>
+        <Caption n={24}>
           An example. Two sensors measure the water in a tank, and the program
           works out where the needle goes. A dim line was skipped this time. The
           red blocks show where the program spends its time, so you can see

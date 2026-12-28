@@ -136,7 +136,7 @@ const Town: FC = () => {
           ))}
         </ol>
       </div>
-      <Caption n={33}>
+      <Caption n={34}>
         A job at Marsh Farm that grows. What you&apos;ve built stays in, and the
         new parts are drawn in yellow.
       </Caption>

@@ -174,7 +174,7 @@ const Corkboard: FC = () => {
           </div>
         )}
       </div>
-      <Caption n={32}>
+      <Caption n={33}>
         Six jobs to begin with. Pick one up and read it. In red is what holds
         you back: some money, some weight, or nothing at all.
       </Caption>
@@ -264,7 +264,7 @@ const Campaign: FC = () => (
           </li>
         ))}
       </ol>
-      <Caption n={34}>
+      <Caption n={35}>
         Pick the year you start in. It decides which parts there are. The rest
         you make yourself.
       </Caption>

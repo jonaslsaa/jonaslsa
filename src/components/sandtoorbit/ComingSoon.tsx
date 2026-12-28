@@ -1,7 +1,6 @@
 import type { FC } from "react";
 import Campaign from "./Campaign";
 import FlipBoard from "./FlipBoard";
-import NewWord from "./NewWord";
 import Orbit from "./Orbit";
 import SoonThree from "./SoonThree";
 import s from "./sand.module.css";
@@ -48,7 +47,6 @@ const ComingSoon: FC<{ n: number }> = ({ n }) => (
       </p>
     </div>
     <Campaign />
-    <NewWord />
     <SoonThree />
     <dl className={s.soonList}>
       {LIST.map(([title, text]) => (

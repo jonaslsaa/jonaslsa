@@ -358,7 +358,7 @@ const FlipBoard: FC = () => {
           aria-label="A board of yellow dots that says Coming soon. In between, a rocket takes off, the lights of a small town go on, and a satellite passes over the Earth"
         />
       </div>
-      <Caption n={31}>
+      <Caption n={32}>
         3,192 dots that turn over one by one.{" "}
         {calm ? "" : "Run your finger across them."}
       </Caption>

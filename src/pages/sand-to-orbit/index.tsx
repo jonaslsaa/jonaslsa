@@ -15,6 +15,7 @@ import {
   Plate,
 } from "../../components/sandtoorbit/figures";
 import LiveCircuit from "../../components/sandtoorbit/LiveCircuit";
+import NewWord from "../../components/sandtoorbit/NewWord";
 import Organ from "../../components/sandtoorbit/Organ";
 import PartsBench from "../../components/sandtoorbit/PartsBench";
 import Shelf from "../../components/sandtoorbit/Shelf";
@@ -703,6 +704,7 @@ const SandToOrbit: NextPage = () => {
                 alt="A large circuit with a processor box, memory chips and a red lamp matrix"
               />
             </div>
+            <NewWord />
           </Chapter>
 
           <section className={s.room} aria-label="The workshop">
@@ -710,7 +712,7 @@ const SandToOrbit: NextPage = () => {
               <Plate
                 name="room-wide"
                 sizes="80vw"
-                n="24 a"
+                n="25 a"
                 caption="The garage, a little after two in the morning."
                 alt="The whole workshop at night with moonlight through the window"
               />
@@ -721,12 +723,12 @@ const SandToOrbit: NextPage = () => {
                   sizes="60vw"
                   alt="Drawers of a parts cabinet sliding open"
                 />
-                <Caption n="24 b">Somebody labelled all of them.</Caption>
+                <Caption n="25 b">Somebody labelled all of them.</Caption>
               </figure>
               <Plate
                 name="terminal"
                 sizes="60vw"
-                n="24 c"
+                n="25 c"
                 caption="The computer. It counts."
                 alt="A green terminal with a short program in machine language"
               />
@@ -737,12 +739,12 @@ const SandToOrbit: NextPage = () => {
                   sizes="110vw"
                   alt="Five LEDs on a breadboard counting in binary"
                 />
-                <Caption n="24 d">Counting in ones and zeros.</Caption>
+                <Caption n="25 d">Counting in ones and zeros.</Caption>
               </figure>
               <Plate
                 name="shelves"
                 sizes="60vw"
-                n="24 e"
+                n="25 e"
                 caption="The tubes in that box might still be good."
                 alt="Two shelves with books, cardboard boxes, jars of screws and a wooden radio with a lit dial"
               />
@@ -753,21 +755,21 @@ const SandToOrbit: NextPage = () => {
                   sizes="60vw"
                   alt="Parts being pressed into a breadboard"
                 />
-                <Caption n="24 f">
+                <Caption n="25 f">
                   A breadboard, for when it doesn&apos;t have to last.
                 </Caption>
               </figure>
               <Plate
                 name="pegboard"
                 sizes="60vw"
-                n="24 g"
+                n="25 g"
                 caption="The tools hang where they always hang."
                 alt="Hammer, wrenches, screwdrivers and coils of wire on a pegboard"
               />
               <Plate
                 name="notebook"
                 sizes="60vw"
-                n="24 h"
+                n="25 h"
                 caption="The lab book and the soldering iron."
                 alt="A lab book, a soldering station and a reel of solder"
               />
@@ -788,14 +790,14 @@ const SandToOrbit: NextPage = () => {
               <Plate
                 name="hello"
                 sizes="(min-width: 1000px) 55vw, 100vw"
-                n="25 a"
+                n="26 a"
                 caption="The first program says hello."
                 alt="A yellow-green text display saying Hello! 20 seconds"
               />
               <Plate
                 name="ball"
                 sizes="(min-width: 1000px) 38vw, 100vw"
-                n="25 b"
+                n="26 b"
                 caption="The second one plays with a ball."
                 alt="A small dark display with a ball bouncing in a frame"
               />
@@ -817,7 +819,7 @@ const SandToOrbit: NextPage = () => {
             <Plate
               name="gates"
               sizes="(min-width: 1000px) 78vw, 100vw"
-              n={27}
+              n={28}
               caption="An adder out of nine gates, one floor above. Orange wires are on."
               alt="The chip editor: nine NAND gates joined by orange and grey wires, a list of the processor's blocks and a supply curve"
               figureClass={s.gates}
@@ -857,7 +859,7 @@ const SandToOrbit: NextPage = () => {
                 still="s-cart-build"
                 alt="A cart is tested on the bench, drives through the garage and carries a parcel; then a drone takes off"
               />
-              <Caption n={28}>From the bench to the floor, and off it.</Caption>
+              <Caption n={29}>From the bench to the floor, and off it.</Caption>
             </figure>
             <div className={s.chain}>
               <Note title="it's all connected">
@@ -884,14 +886,14 @@ const SandToOrbit: NextPage = () => {
               <Plate
                 name="s-drone"
                 sizes="(min-width: 1000px) 60vw, 100vw"
-                n={29}
+                n={30}
                 caption="A drone on its own circuit, indoors, against advice."
                 alt="A small drone hovering in front of the workbench"
               />
               <Plate
                 name="s-poster"
                 sizes="(min-width: 1000px) 36vw, 100vw"
-                n={30}
+                n={31}
                 caption="The first cart, up on a box so the wheels can spin."
                 alt="A small cart with two big wheels on the bench, its wheels off the ground"
               />
