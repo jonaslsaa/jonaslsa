@@ -213,9 +213,9 @@ const Campaign: FC = () => (
     <header>
       <h3 id="campaign-title">Run your own electronics company</h3>
       <p>
-        You start in the garage, in the late seventies, with a corkboard full of
-        jobs. Take one, build something that does it, and sell it. Then find out
-        how to make a thousand.
+        The campaign. You start in the garage, in the late seventies, with a
+        corkboard full of jobs. Take one, build something that does it, and sell
+        it. Then find out how to make a thousand.
       </p>
     </header>
     <Corkboard />
