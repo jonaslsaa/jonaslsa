@@ -185,7 +185,7 @@ const Orbit: FC = () => {
           </div>
         </dl>
       </div>
-      <Caption n={36}>
+      <Caption n={37}>
         Your board, 400 km up. The battery fills in the sun and has to last
         through the shade.
       </Caption>
