@@ -204,7 +204,7 @@ const Blink: FC = () => {
             : "Change a number in delay( ). It's in the chip at once."}
         </p>
       </div>
-      <Caption n={23}>
+      <Caption n={22}>
         The editor on the bench computer, with a program you can change.
       </Caption>
     </figure>

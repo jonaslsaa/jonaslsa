@@ -35,7 +35,7 @@ export const HeatWipe: FC = () => {
         />
         <span className={s.wipeLine} aria-hidden />
       </div>
-      <Caption n={11}>
+      <Caption n={10}>
         Drag the line. On the right the board as it looks, on the left through
         the thermal camera. One track is far too thin for what goes through it.
       </Caption>
@@ -101,7 +101,7 @@ export const Overload: FC = () => {
           </label>
         ))}
       </fieldset>
-      <Caption n={13}>
+      <Caption n={12}>
         <span aria-live="polite">{STAGES[stage]?.text}</span>
       </Caption>
     </figure>
@@ -140,7 +140,7 @@ export const LightButton: FC = () => {
           />
         </span>
       </button>
-      <Caption n={20}>
+      <Caption n={19}>
         A button somebody made, wired to a battery and an LED. Press it.
       </Caption>
     </figure>
