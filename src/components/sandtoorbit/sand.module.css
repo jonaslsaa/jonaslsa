@@ -454,10 +454,6 @@
 
 .hint { position: absolute; z-index: 3; left: 50%; bottom: 1.2rem; translate: -50% 0; padding: 0.45rem 0.9rem; font-weight: 600; font-size: 0.95rem; white-space: nowrap; color: var(--ink); background: rgb(11 15 13 / 0.82); border-radius: 3px; pointer-events: none; }
 .hint[data-turn] { bottom: auto; top: 1.2rem; }
-.hint[data-scroll] { bottom: 0.9rem; }
-@media (max-width: 899px) {
-  .hint[data-scroll] { bottom: auto; top: 1rem; }
-}
 .town { margin-top: clamp(3rem, 7vw, 7rem); }
 .townScene { position: relative; overflow: hidden; background: #0a110f; }
 .townView { display: block; width: 100%; height: auto; overflow: visible; }

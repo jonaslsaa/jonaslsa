@@ -266,10 +266,6 @@ const SandToOrbit: NextPage = () => {
                   <dt>How far you can go back in time</dt>
                   <dd>30 s</dd>
                 </div>
-                <div>
-                  <dt>Results recorded in advance</dt>
-                  <dd>none</dd>
-                </div>
               </dl>
             </div>
             <nav aria-labelledby="index" className={s.index}>
