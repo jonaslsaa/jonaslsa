@@ -731,6 +731,7 @@
   .townModel { aspect-ratio: var(--t-shape); }
   .townHand, .townNeedle, .townGlow { left: var(--tx); top: var(--ty); translate: calc(var(--eye-x) * var(--tn)) calc(var(--eye-y) * var(--tn)); }
   .townHand, .townNeedle { width: var(--tw); height: var(--th); }
+  .townHand::after { display: none; } /* there are large buttons below */
   .townGlow { width: 9vw; margin: -4.5vw 0 0 -4.5vw; }
   .townGlow[data-crossing] { display: none; } /* the workshop stands before it here */
   .townKeys { position: absolute; display: flex; gap: 0.8rem; translate: -50% 0; left: 50%; bottom: 3.5vw; width: calc(100% - 2 * var(--pad)); max-width: 26rem; }
