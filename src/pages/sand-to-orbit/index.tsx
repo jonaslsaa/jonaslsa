@@ -373,9 +373,8 @@ const SandToOrbit: NextPage = () => {
                   <q>transistor 200 mA</q>.
                 </p>
                 <p>
-                  Read them on paper, as a blueprint, or on the computer. Your
-                  own circuits get a datasheet, too, and you can scribble on all
-                  of them.
+                  Read them on paper or on the computer. Your own circuits get a
+                  datasheet, too, and you can scribble on all of them.
                 </p>
               </Note>
               <Plate
