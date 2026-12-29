@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Caption } from "./figures";
 import { useOnScreen } from "./hooks";
 import { useDemo } from "./demo";
+import Silicon from "./Silicon";
 import s from "./sand.module.css";
 
 // A small processor with four registers. The program on the page is the one it really runs,
@@ -177,6 +178,7 @@ const NewWord: FC = () => {
         </p>
       </header>
       <figure className={`${s.plate} ${s.words}`}>
+        <Silicon lit={words} />
         <div ref={keys} className={s.wordKeys}>
           {WORDS.map(({ name, title, text }, i) => (
             <button
@@ -258,10 +260,12 @@ const NewWord: FC = () => {
           </p>
         </div>
         <Caption n={24}>
-          An example. Two sensors measure the water in a tank, and the program
-          works out where the needle goes. A dim line was skipped this time. The
-          red blocks show where the program spends its time, so you can see
-          which instruction is worth inventing next.
+          At the top is the processor without its lid. An instruction of your
+          own gets a place of its own on it. In this example, two sensors
+          measure the water in a tank, and the program works out where the
+          needle goes. A dim line was skipped this time. The red blocks show
+          where the program spends its time, so you can see which instruction is
+          worth inventing next.
         </Caption>
       </figure>
     </section>
