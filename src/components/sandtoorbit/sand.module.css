@@ -373,6 +373,7 @@
 .cadTrack { margin-inline: calc(var(--pad) * -1); }
 .cadTrack .cadScreen { margin-inline: 0; }
 .cadRoom img { display: block; width: 100%; height: auto; }
+@media (scripting: none) { .cadTube { display: none; } } /* the picture above has the finished board on its glass */
 @media (scripting: enabled) and (min-width: 1000px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
   .cadTrack { height: 200vh; }
   .cadStage { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #050403; }
