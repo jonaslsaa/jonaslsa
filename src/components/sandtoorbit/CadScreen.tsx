@@ -96,7 +96,8 @@ const number = (text: string | undefined) =>
 /** The name of a symbol, beside it or in it, as the program puts it. */
 const SymbolName: FC<{ of: Symbol }> = ({ of: { lo, hi, l, n, k } }) => {
   const [x, y] = [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2];
-  if (k)
+  // Inside its box if there's room, otherwise beside it, as in the game.
+  if (k && hi[0] - lo[0] >= 1.48 * n.length)
     return (
       <text x={x} y={y + 0.8} textAnchor="middle">
         {n}
