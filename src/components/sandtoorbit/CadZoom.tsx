@@ -13,10 +13,10 @@ const COMPUTER = {
   alt: "The workshop's computer on the bench at night, with the lamp beside it",
   shape: 1600 / 900,
   glass: [
-    [0.2875, 0.1588],
-    [0.624, 0.1588],
-    [0.6222, 0.6135],
-    [0.2905, 0.6135],
+    [0.2855, 0.1614],
+    [0.6238, 0.1614],
+    [0.6191, 0.6092],
+    [0.2914, 0.6089],
   ] as [Point, Point, Point, Point],
 } as const;
 const TUBE = 1.32; // the glass is this much wider than high
