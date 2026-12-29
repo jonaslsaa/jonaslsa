@@ -372,8 +372,8 @@ const FlipBoard: FC = () => {
         />
       </div>
       <Caption n={32}>
-        3,192 dots that turn over one by one.{" "}
-        {calm ? "" : "Run your finger across them."}
+        A touch screen made of flip dots.{" "}
+        {calm ? "" : "Run your finger across it."}
       </Caption>
     </figure>
   );
