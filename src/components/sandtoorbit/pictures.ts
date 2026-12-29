@@ -51,7 +51,7 @@ export const pictures = {
   "p-relay": [640, 480, [640]],
   "p-toroid_24": [640, 480, [640]],
   "panel-lit": [1600, 1000, [900, 1600]],
-  "pcb-clock": [3072, 1249, [900, 1600]],
+  "pcb-clock": [4872, 1381, [900, 1600, 2400]],
   pegboard: [3200, 1800, [900, 1600]],
   "pin-0": [341, 480, [400]],
   "pin-1": [398, 508, [400]],
@@ -75,6 +75,7 @@ export const pictures = {
   shelves: [3200, 1800, [900, 1600]],
   short: [1280, 800, [900]],
   "siren-meter": [3200, 2000, [900, 1600, 2400]],
+  computer: [3200, 1800, [900, 1600, 2400]],
   terminal: [3200, 1800, [900, 1600]],
   why: [1600, 1000, [900, 1600]],
 } satisfies Record<string, [number, number, number[]]>;

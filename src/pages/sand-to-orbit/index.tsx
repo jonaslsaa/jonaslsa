@@ -5,6 +5,8 @@ import Head from "next/head";
 import Link from "next/link";
 import localFont from "next/font/local";
 import Blink from "../../components/sandtoorbit/Blink";
+import CadScreen from "../../components/sandtoorbit/CadScreen";
+import CadZoom from "../../components/sandtoorbit/CadZoom";
 import ChipDive from "../../components/sandtoorbit/ChipDive";
 import ComingSoon from "../../components/sandtoorbit/ComingSoon";
 import ConsoleTurn from "../../components/sandtoorbit/ConsoleTurn";
@@ -46,6 +48,14 @@ const mono = localFont({
   src: "../../components/sandtoorbit/fonts/CommitMono.woff2",
   weight: "200 700",
   variable: "--mono",
+  display: "swap",
+  preload: false,
+});
+
+const tube = localFont({
+  src: "../../components/sandtoorbit/fonts/VT323.woff2",
+  weight: "400",
+  variable: "--tube-type",
   display: "swap",
   preload: false,
 });
@@ -171,7 +181,7 @@ const SandToOrbit: NextPage = () => {
         </style>
       </Head>
       <div
-        className={`${grotesk.variable} ${drafting.variable} ${mono.variable} ${s.page}`}
+        className={`${grotesk.variable} ${drafting.variable} ${mono.variable} ${tube.variable} ${s.page}`}
       >
         <a href="#contents" className={s.skip}>
           Skip to the contents
@@ -614,36 +624,50 @@ const SandToOrbit: NextPage = () => {
             className={s.cad}
             lead={
               <p>
-                The same board is open on the bench computer. There you work to
-                a tenth of a millimetre, add layers, or let the program lay out
-                the whole thing and tweak what it did.
+                The same board is open on the bench computer, with its drawing
+                beside it. Draw a track yourself, or let the program lay them
+                all and change what you don&apos;t like.
               </p>
             }
           >
-            <div className={s.cadSheet}>
-              <p className={s.prompt}>
-                <span>digital-clock.board</span>
-                <span>2 layers</span>
-                <span>All connections made</span>
-              </p>
-              <Picture
-                name="pcb-clock"
-                sizes="(min-width: 1000px) 88vw, 100vw"
-                alt="Layout of a digital clock: six digits and dozens of small chips on the front, fine tracks on the back"
-              />
-            </div>
-            <div className={s.cadFoot}>
-              <Caption n={18}>
-                A digital clock, front and back. The game laid it out by itself.
+            <figure className={s.plate}>
+              <CadZoom>
+                <CadScreen />
+              </CadZoom>
+              <Caption n="18 a">
+                The board of a light link with 28 parts, laid out by the program
+                itself. The figures come from the game: what flows, what gets
+                lost on the way, and how warm the copper gets.
               </Caption>
+            </figure>
+            <div className={s.cadNotes}>
+              <Note title="drawing and board">
+                <p>
+                  They&apos;re the same thing, seen twice. Point at a track, and
+                  its wire lights up in the drawing.
+                </p>
+              </Note>
+              <Note title="by hand, or not">
+                <p>
+                  Lay one track yourself and lock it, then let the program do
+                  the rest around it. One undo takes it all back.
+                </p>
+              </Note>
               <Note title="make it small">
                 <p>
-                  One command turns a table full of parts into a board the size
-                  of a matchbox. Then it&apos;s a part, and it goes onto the
-                  next board.
+                  One command turns a table full of parts into one small board.
+                  Then it&apos;s a part itself, and it goes onto the next board.
                 </p>
               </Note>
             </div>
+            <Plate
+              name="pcb-clock"
+              sizes="(min-width: 1000px) 88vw, 200vw"
+              n="18 b"
+              caption="The board of a digital clock, 103.5 × 57.5 mm. The game placed its 88 parts and laid every track by itself."
+              figureClass={s.cadClock}
+              alt="Layout of a digital clock: six digits with chips and capacitors below them on the front, fine tracks on the back"
+            />
           </Chapter>
 
           <Chapter

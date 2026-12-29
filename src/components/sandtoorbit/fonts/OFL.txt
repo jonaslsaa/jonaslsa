@@ -6,6 +6,7 @@ Copyright 2023 The Schibsted-Grotesk Project Authors (https://github.com/schibst
 Copyright 2023 Commit Mono authors (https://github.com/eigilnikolajsen/commit-mono)
 Copyright (c) 2017, Darren Embry (<https://webonastick.com/>), with
 Reserved Font Name Routed Gothic.
+Copyright 2011, The VT323 Project Authors (peter.hull@oikoi.com)
 
 -----------------------------------------------------------
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
