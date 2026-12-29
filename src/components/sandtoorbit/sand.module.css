@@ -453,55 +453,67 @@
 @keyframes arrive { from { opacity: 0; transform: translateX(1.5rem); } }
 
 .town { margin-top: clamp(3rem, 7vw, 7rem); }
-.townScene { position: relative; overflow: hidden; background: #0a110f; }
-.townView { display: block; width: 100%; height: auto; overflow: visible; }
-.townNames path { stroke: rgb(239 230 207 / 0.55); stroke-width: 1; }
-.townNames text, .townName { font-family: var(--drafting), sans-serif; font-size: 19px; text-anchor: middle; fill: var(--ink); }
-.townName { font-size: 21px; }
-.townLines { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
-.townWater { fill: #3b8c86; }
-.townPipe { fill: none; stroke: var(--ink); stroke-width: 9; }
-.townFlow { fill: none; stroke: #0a110f; stroke-width: 6; }
-.townFlow[data-on="true"] { stroke: #3b8c86; }
-.townFlow[data-on="true"], .current path { animation: flow 0.5s linear infinite; }
-.townFlow[data-on="true"] { stroke-dasharray: 11 5; }
-.townSpill { fill: none; stroke: #3b8c86; stroke-width: 3; stroke-dasharray: 11 5; animation: flow 0.35s linear infinite; }
-.townFloat { fill: none; stroke: #ffd27a; stroke-width: 2.5; }
-.townFloat rect, .townFloat circle { fill: var(--red); stroke: none; }
-.townBoard { fill: #1d5a49; stroke: var(--ink); stroke-width: 1.5; }
-.townWire { fill: none; stroke: var(--ink); stroke-width: 1.5; }
-.townWire[data-new] { stroke: #ffd27a; }
-.townAntenna { fill: none; stroke: #ffd27a; stroke-width: 2.5; stroke-linejoin: round; }
-.townRing { fill: none; stroke: #ffd27a; stroke-width: 2.5; }
-.townRoof { fill: none; stroke: #5d3a2c; stroke-width: 9; stroke-linejoin: round; }
-.townDoor { fill: none; stroke: #8d6b45; stroke-width: 5; }
-.townDialText { font-family: var(--drafting), sans-serif; font-size: 15px; text-anchor: middle; fill: #1a1714; }
-.crossing { fill: #ffd27a; animation: crossing 1s steps(1) infinite; }
+.townScene { position: relative; overflow: hidden; background: #0d0906; }
+.townModel { --sent: 0; --came: 0; --lit: 1; --lit-farm: 1; --eye-x: 0px; --eye-y: 0px; position: relative; }
+.townModel { aspect-ratio: var(--w-shape); }
+.townModel img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.townCanvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.4s; }
+.townModel[data-ready="true"] .townCanvas { opacity: 1; }
+.townHand, .townNeedle, .townGlow { position: absolute; left: var(--wx); top: var(--wy); translate: calc(var(--eye-x) * var(--wn)) calc(var(--eye-y) * var(--wn)); }
+.townHand, .townNeedle { width: var(--ww); height: var(--wh); }
+.townHand { cursor: pointer; border-radius: 6px; }
+.townHand::after { content: ""; position: absolute; inset: 0; border: 2px solid #ffd27a; border-radius: inherit; opacity: 0; transition: opacity 0.2s; }
+.townHand:hover::after { opacity: 0.8; }
+.townHand:focus-visible { outline: 3px solid #ffd27a; outline-offset: 2px; }
+.townHand[data-show="true"]::after { animation: here 1.5s ease-in-out 3s 3; }
+@keyframes here { 50% { opacity: 0.85; } }
+.townNeedle { overflow: visible; fill: #b3321c; filter: brightness(0.62); }
+.townNeedle circle { fill: #15120f; }
+.townGlow { --glow: 255 176 84; width: clamp(26px, 3.4vw, 60px); aspect-ratio: 1; margin: calc(clamp(26px, 3.4vw, 60px) / -2) 0 0 calc(clamp(26px, 3.4vw, 60px) / -2); border-radius: 50%; pointer-events: none; mix-blend-mode: screen; background: radial-gradient(closest-side, #fff4d8 0 9%, rgb(var(--glow)) 15%, rgb(var(--glow) / 0.4) 26%, rgb(var(--glow) / 0.12) 52%, transparent); opacity: 0; transition: opacity 0.15s; }
+.townGlow[data-on="true"] { opacity: 1; }
+.townGlow[data-crossing] { --glow: 255 62 30; width: clamp(15px, 1.7vw, 32px); margin: calc(clamp(15px, 1.7vw, 32px) / -2) 0 0 calc(clamp(15px, 1.7vw, 32px) / -2); animation: crossing 1.2s steps(1) infinite; }
+.townGlow[data-crossing="1"] { animation-delay: -0.6s; }
+.townGlow[data-radio] { transition: none; opacity: var(--sent); }
+.townGlow[data-radio="came"] { opacity: var(--came); }
+.current path { animation: flow 0.5s linear infinite; }
 @keyframes flow { to { stroke-dashoffset: -16; } }
-@keyframes crossing { 50% { fill: #40301c; } }
-.townKey { position: absolute; left: 35.4%; bottom: clamp(0.8rem, 1.6vw, 2rem); translate: -50% 0; min-width: 13.5rem; min-height: 2.75rem; padding: 0.7rem 1.2rem; font-weight: 700; color: #1a1714; background: var(--ink); border-radius: 3px; box-shadow: 0 4px 0 #8f8672, 0 10px 22px rgb(0 0 0 / 0.5); }
-.townKey:active { transform: translateY(3px); box-shadow: 0 1px 0 #8f8672; }
-.townWork { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap); align-items: center; padding: clamp(1.5rem, 3vw, 3rem) var(--pad); background: #12352d; }
+@keyframes crossing { 0% { opacity: var(--lit); } 50% { opacity: 0; } }
+.townKeys { display: none; }
+.townKeys button { min-width: 11.6rem; min-height: 2.75rem; padding: 0.7rem 1rem; font-weight: 700; color: #1a1714; background: var(--ink); border-radius: 3px; box-shadow: 0 4px 0 #8f8672, 0 10px 22px rgb(0 0 0 / 0.5); }
+.townKeys button:active { transform: translateY(3px); box-shadow: 0 1px 0 #8f8672; }
+.townWork { --mask: #0f3f2f; position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap); align-items: center; padding: clamp(2.4rem, 4.4vw, 4.6rem) var(--pad); background: var(--mask) radial-gradient(ellipse 70% 110% at 28% 0, rgb(255 205 130 / 0.10), transparent 70%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), inset 0 -10px 30px rgb(0 0 0 / 0.3); }
+.townWork > * { position: relative; }
+.townWork .pcb { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #1b5b44; stroke-width: 5.5; stroke-linejoin: round; stroke-linecap: round; }
+.pcb[data-edge] { display: none; }
+.pcbPads { fill: #07130e; stroke: #8a7040; stroke-width: 2.6; }
+.pcbHoles { fill: #070b09; stroke: #b08f52; stroke-width: 6; }
+.pcbSilk { stroke: none; fill: rgb(239 230 207 / 0.42); font-family: var(--mono), monospace; font-size: 13px; letter-spacing: 0.12em; }
 .pumpDrawing { display: block; width: 100%; height: auto; }
-.pumpDrawing g { fill: none; stroke-width: 2.2; stroke-linejoin: round; }
+.pumpDrawing g { fill: none; stroke-width: 2.4; stroke-linejoin: round; }
 .pumpDrawing text { font-family: var(--drafting), sans-serif; font-size: 21px; stroke: none; }
 .oldPart { stroke: var(--ink); }
 .oldPart text, .oldPart .solid { fill: var(--ink); }
 .newPart { stroke: #ffd27a; }
 .newPart text, .newPart .solid { fill: #ffd27a; }
-.pumpDrawing .oldPart circle:not(.solid), .pumpDrawing .newPart circle:not(.solid) { fill: #12352d; }
+.pumpDrawing .track { stroke-width: 5; }
+.oldPart .track { stroke: #c98549; }
+.newPart .track { stroke: #ffc65c; }
+.pumpDrawing .joint { fill: var(--mask); stroke: #c98549; stroke-width: 4.5; }
+.pumpDrawing .newPart .joint { stroke: #ffc65c; }
+.pumpDrawing .oldPart circle:not(.solid):not(.joint), .pumpDrawing .newPart circle:not(.solid):not(.joint) { fill: var(--mask); }
 .lever { transition: transform 0.16s; }
-.cut { stroke: #12352d; stroke-width: 6; }
+.pumpDrawing .cut { stroke: var(--mask); stroke-width: 9; }
 .dashed { stroke-dasharray: 5 5; }
 .arriving { animation: appear 0.6s 0.15s backwards; }
 @keyframes appear { from { opacity: 0; } }
-.pumpDrawing .current { stroke: var(--red); stroke-width: 7; stroke-linecap: round; opacity: 0; transition: opacity 0.12s; }
+.pumpDrawing .current { stroke: #fff1cf; stroke-width: 6; stroke-linecap: round; opacity: 0; transition: opacity 0.12s; }
 .current path { stroke-dasharray: 0.1 15.9; }
 .pumpDrawing .current[data-on="true"] { opacity: 1; }
-.pumpDrawing .current[data-jolt] { stroke: #ffd27a; stroke-width: 9; }
+.pumpDrawing .current[data-jolt] { stroke: var(--red); stroke-width: 11; }
 .current[data-jolt] path { animation-duration: 0.22s; }
 .townSteps { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--rule); }
-.townSteps li { border-top: 1px solid var(--rule); }
+.townSteps li { position: relative; border-top: 1px solid var(--rule); }
+.townTime { position: absolute; left: 0; right: 0; top: -2px; height: 3px; background: #ffd27a; transform: scaleX(0); transform-origin: left; }
 .townSteps button { display: grid; grid-template-columns: 2.4rem 1fr; align-items: baseline; width: 100%; padding: 0.8rem 0; text-align: left; font-size: clamp(1.25rem, 1rem + 0.8vw, 1.8rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: var(--soft); }
 .townSteps button:hover, .townSteps [data-open="true"] button { color: var(--ink); }
 .townSteps [data-open="true"] span { color: #ffd27a; }
@@ -584,6 +596,10 @@
 .mystery svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .mystery svg * { stroke-linejoin: round; stroke-linecap: round; }
 .boxInside { fill: #0b231d; stroke: var(--ink); stroke-width: 1.6; }
+.townAuto { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; margin-top: 0.5rem; padding: 0.4rem 0; font-weight: 600; color: var(--soft); }
+.townAuto:hover { color: var(--ink); }
+.townAuto i { width: 0.75rem; height: 0.85rem; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.townAuto[data-playing="true"] i { clip-path: polygon(0 0, 34% 0, 34% 100%, 66% 100%, 66% 0, 100% 0, 100% 100%, 0 100%); }
 .boxParts { fill: none; stroke: #ffd27a; stroke-width: 1.8; opacity: 0; transition: opacity 0.2s; }
 .boxParts[data-open="true"] { opacity: 1; }
 .boxParts text { font-family: var(--drafting), sans-serif; font-size: 14px; fill: #ffd27a; stroke: none; }
@@ -712,18 +728,20 @@
   .jobCard { width: 100%; height: auto; }
   .jobText h4 { font-size: 1.45rem; margin-bottom: 0.5rem; }
   .jobText p { font-size: 0.95rem; line-height: 1.4; margin-bottom: 0.8rem; }
-  .townScene { height: 164vw; }
-  .townView { width: 232vw; }
-  .townSky { transform: translate(-440px, -10px); }
-  .townHill { transform: translate(-516px, -30px); }
-  .townFarm { transform: translate(-190px, 30px); }
-  .townShop { transform: translate(-880px, 372px); }
-  .townNames { display: none; }
-  .townName { font-size: 26px; }
-  .townFarm .townName { transform: translate(82px, 0); }
-  .townKey { left: auto; right: 1.25rem; top: 97vw; bottom: auto; min-width: 0; translate: none; }
+  .townModel { aspect-ratio: var(--t-shape); }
+  .townHand, .townNeedle, .townGlow { left: var(--tx); top: var(--ty); translate: calc(var(--eye-x) * var(--tn)) calc(var(--eye-y) * var(--tn)); }
+  .townHand, .townNeedle { width: var(--tw); height: var(--th); }
+  .townGlow { width: 9vw; margin: -4.5vw 0 0 -4.5vw; }
+  .townGlow[data-crossing] { display: none; } /* the workshop stands before it here */
+  .townKeys { position: absolute; display: flex; gap: 0.8rem; translate: -50% 0; left: 50%; bottom: 3.5vw; width: calc(100% - 2 * var(--pad)); max-width: 26rem; }
+  .townKeys button { flex: 1; min-width: 0; padding-inline: 0.4rem; }
+  @media (scripting: none) { .townKeys { display: none; } }
   .pumpDrawing text { font-size: 25px; }
-  .townSteps { grid-row: 1; }
+  .townWork > div { grid-row: 1; }
+  .townWork .pcb:not([data-edge]) { display: none; }
+  .townWork .pcb[data-edge] { display: block; height: auto; }
+  .townWork .pcb[data-edge="foot"] { top: auto; bottom: 0; }
+  .townWork { padding-block: 4rem; }
   .wordSheets { margin-inline: calc(var(--pad) * -1); }
   .wordSheets > div { padding: 1.4rem var(--pad); }
   .wordSheets code { font-size: min(0.95rem, 3.75vw); }

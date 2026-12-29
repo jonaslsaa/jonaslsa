@@ -1,17 +1,19 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
-const reduced = "(prefers-reduced-motion: reduce)";
-
-export const useReducedMotion = () =>
+/** Follows a media query. The server and the first paint say no. */
+export const useMedia = (query: string) =>
   useSyncExternalStore(
     (changed) => {
-      const list = window.matchMedia(reduced);
+      const list = window.matchMedia(query);
       list.addEventListener("change", changed);
       return () => list.removeEventListener("change", changed);
     },
-    () => window.matchMedia(reduced).matches,
+    () => window.matchMedia(query).matches,
     () => false
   );
+
+export const useReducedMotion = () =>
+  useMedia("(prefers-reduced-motion: reduce)");
 
 /** `near` turns true once and stays, for loading. `visible` follows the screen, for running. */
 export function useOnScreen<T extends Element>(margin = "600px") {
