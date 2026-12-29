@@ -58,7 +58,6 @@ const DRAWING = [0, 1, 2, 5, 3, 4];
 const Corkboard: FC = () => {
   const [picked, setPicked] = useState<number | null>(null);
   const [lifted, setLifted] = useState(false);
-  const [used, setUsed] = useState(false);
   const { ref, visible } = useOnScreen<HTMLDivElement>();
   const hands = useDemo(visible, [
     [0, () => setLifted(true)],
@@ -154,7 +153,6 @@ const Corkboard: FC = () => {
                 }}
                 onClick={() => {
                   hands();
-                  setUsed(true);
                   if (picked === i) putBack();
                   else setPicked(i);
                 }}
@@ -168,11 +166,6 @@ const Corkboard: FC = () => {
             ))}
           </div>
         </div>
-        {!used && (
-          <span className={s.hint} aria-hidden>
-            Pick a card up
-          </span>
-        )}
         {job && picked !== null && (
           <div className={s.job}>
             <div ref={sheet} className={s.jobCard}>

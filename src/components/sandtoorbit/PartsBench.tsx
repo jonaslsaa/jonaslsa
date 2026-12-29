@@ -61,7 +61,6 @@ const PartsBench: FC = () => {
   const scene = useRef<PartScene | null>(null);
   const [index, setIndex] = useState(0);
   const [on, setOn] = useState(false);
-  const [turned, setTurned] = useState(false);
   const [ready, setReady] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
   const part = PARTS[index] ?? PARTS[0]!;
@@ -114,7 +113,6 @@ const PartsBench: FC = () => {
           tabIndex={live ? 0 : -1}
           role="img"
           aria-label={`${part.name}, in 3D. Drag it or use the arrow keys to turn it.`}
-          onPointerDown={() => setTurned(true)}
           onKeyDown={(e) => {
             const by = {
               ArrowLeft: [-1, 0],
@@ -127,11 +125,6 @@ const PartsBench: FC = () => {
             scene.current?.turn((by[0] ?? 0) * 0.2, (by[1] ?? 0) * 0.15);
           }}
         />
-        {live && !turned && (
-          <span className={s.hint} data-turn aria-hidden>
-            Drag to turn it
-          </span>
-        )}
         {part.act && live && (
           <button
             type="button"
