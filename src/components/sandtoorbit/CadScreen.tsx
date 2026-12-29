@@ -679,13 +679,7 @@ const CadScreen: FC = () => {
             Make
           </button>
         </div>
-        <p>
-          {small
-            ? "Tap a track, then pull it"
-            : held === null
-            ? "Point at a track   Drag it to pull it"
-            : "Drag to pull it"}
-        </p>
+        <p>{held === null ? "\u00a0" : "Drag to pull it"}</p>
       </div>
     </div>
   );
