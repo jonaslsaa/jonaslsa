@@ -763,8 +763,8 @@ const SandToOrbit: NextPage = () => {
               </Note>
               <Note title="your own instruments">
                 <p>
-                  Build a power supply or a multimeter, put it in a case, and it
-                  goes on your bench. From then on you work with that one.
+                  Build a power supply or an oscilloscope, put it in a case, and
+                  it goes on your bench. From then on you work with that one.
                 </p>
               </Note>
             </div>
