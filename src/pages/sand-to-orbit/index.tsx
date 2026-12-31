@@ -749,7 +749,7 @@ const SandToOrbit: NextPage = () => {
                 name="body-hand"
                 sizes="(min-width: 900px) 46vw, 100vw"
                 n="23 c"
-                caption="A handheld console in clear acrylic, running a game called Chip Away."
+                caption="A handheld console in purple acrylic, running a game called Chip Away."
                 alt="A handheld game console in see-through purple plastic, its circuit board showing under the screen and the orange buttons"
               />
             </div>

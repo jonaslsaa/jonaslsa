@@ -74,7 +74,7 @@ const stepAt = (frame: number) =>
 const FINISHES: { name: PictureName; word: string; chip: string }[] = [
   { name: "body-red", word: "Red and walnut", chip: s.chipRed! },
   { name: "body-green", word: "Green and oak", chip: s.chipGreen! },
-  { name: "body-clear", word: "Clear acrylic", chip: s.chipClear! },
+  { name: "body-clear", word: "Purple acrylic", chip: s.chipClear! },
   { name: "body-carbon", word: "Carbon fibre", chip: s.chipCarbon! },
   { name: "body-bakelite", word: "Bakelite and brass", chip: s.chipBakelite! },
 ];
