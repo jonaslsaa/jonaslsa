@@ -44,7 +44,7 @@ const STEPS = [
     name: "Finished",
     frame: LAST,
     title: "And it's yours",
-    text: "It's still the same circuit, so the pads still play. The scale knows what you've used, too.",
+    text: "It's still the same circuit, so the pads still play.",
   },
 ];
 /** Which picture is on at this point of the way, 0 to 1. It rests where there's something to read. */
