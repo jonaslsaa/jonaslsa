@@ -242,7 +242,7 @@ const Town: FC = () => {
           )}
         </div>
       </PumpBoard>
-      <Caption n={34}>
+      <Caption n={36}>
         The town as a model on the bench, and a job at Marsh Farm that grows.
         What you&apos;ve built stays in, and the new parts are drawn in yellow.
         Both switches on the front board work.

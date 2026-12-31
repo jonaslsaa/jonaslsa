@@ -259,7 +259,7 @@ const NewWord: FC = () => {
               : `Only ${same.toLocaleString("en-US")} of 65,536 pairs agree.`}
           </p>
         </div>
-        <Caption n={24}>
+        <Caption n={26}>
           At the top is the processor without its lid. An instruction of your
           own gets a place of its own on it. In this example, two sensors
           measure the water in a tank, and the program works out where the

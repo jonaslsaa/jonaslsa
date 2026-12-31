@@ -168,7 +168,7 @@ const Radio: FC = () => {
           Hold to send
         </button>
       </div>
-      <Caption n="36 a">
+      <Caption n="38 a">
         Short is a dot, long is a dash. Three short, three long, three short
         spells SOS.
       </Caption>
@@ -275,7 +275,7 @@ const System: FC = () => {
           ))}
         </div>
       </div>
-      <Caption n="36 b">
+      <Caption n="38 b">
         How it could look. Type something, it answers a few words.
       </Caption>
       <h4>Your own operating system</h4>
@@ -396,7 +396,7 @@ const Mystery: FC = () => {
           {open ? "Close it" : "Open it"}
         </button>
       </div>
-      <Caption n="36 c">
+      <Caption n="38 c">
         There are two parts inside. Try each pair both ways round before you
         look.
       </Caption>

@@ -5,6 +5,7 @@ import Head from "next/head";
 import Link from "next/link";
 import localFont from "next/font/local";
 import Blink from "../../components/sandtoorbit/Blink";
+import BodyShop from "../../components/sandtoorbit/BodyShop";
 import CadScreen from "../../components/sandtoorbit/CadScreen";
 import CadZoom from "../../components/sandtoorbit/CadZoom";
 import ChipDive from "../../components/sandtoorbit/ChipDive";
@@ -84,6 +85,11 @@ const chapters: Entry[] = [
     text: "Exact, small, laid out for you",
   },
   { id: "controls", title: "Buttons and panels", text: "Your own controls" },
+  {
+    id: "body",
+    title: "The body workshop",
+    text: "A case for everything you build",
+  },
   { id: "programs", title: "Programs", text: "C, assembly or switches" },
   {
     id: "console",
@@ -709,6 +715,62 @@ const SandToOrbit: NextPage = () => {
           </Chapter>
 
           <Chapter
+            id="body"
+            lead={
+              <p>
+                This is where a circuit board becomes a device. Give it a case,
+                choose what it&apos;s made of, and write your own name on it if
+                you like. Everything on the outside works, because the circuit
+                is still in there.
+              </p>
+            }
+          >
+            <BodyShop />
+            <div className={s.devices}>
+              <figure className={s.plate}>
+                <Clip
+                  file="body-synth"
+                  still="body-synth"
+                  alt="An ivory synthesizer with walnut ends, eight knobs, a brass speaker grille and eight red lamps that light up one after the other"
+                />
+                <Caption n="23 a">
+                  A synthesizer. Every note has its own knob, and the lamps show
+                  which one is playing.
+                </Caption>
+              </figure>
+              <Plate
+                name="body-clock"
+                sizes="(min-width: 900px) 46vw, 100vw"
+                n="23 b"
+                caption="A clock in walnut, on brass feet."
+                alt="A walnut clock with a black front, showing eight minutes past ten in red digits"
+              />
+              <Plate
+                name="body-hand"
+                sizes="(min-width: 900px) 46vw, 100vw"
+                n="23 c"
+                caption="A handheld console in clear acrylic, running a game called Chip Away."
+                alt="A handheld game console in see-through purple plastic, its circuit board showing under the screen and the orange buttons"
+              />
+            </div>
+            <div className={s.deviceNotes}>
+              <Note title="not just boxes">
+                <p>
+                  A file rounds the edges and a saw cuts the openings. Handles,
+                  grilles and corners come out of a tray, letters and stripes
+                  off a sheet.
+                </p>
+              </Note>
+              <Note title="your own instruments">
+                <p>
+                  Build a power supply or a multimeter, put it in a case, and it
+                  goes on your bench. From then on you work with that one.
+                </p>
+              </Note>
+            </div>
+          </Chapter>
+
+          <Chapter
             id="programs"
             className={s.programs}
             lead={
@@ -735,7 +797,7 @@ const SandToOrbit: NextPage = () => {
               <Plate
                 name="own-processor"
                 sizes="(min-width: 1000px) 66vw, 100vw"
-                n={23}
+                n={25}
                 caption="A processor of its own, with memory and 64 lamps, drawing a picture."
                 alt="A large circuit with a processor box, memory chips and a red lamp matrix"
               />
@@ -748,7 +810,7 @@ const SandToOrbit: NextPage = () => {
               <Plate
                 name="room-wide"
                 sizes="80vw"
-                n="25 a"
+                n="27 a"
                 caption="The garage, a little after two in the morning."
                 alt="The whole workshop at night with moonlight through the window"
               />
@@ -759,12 +821,12 @@ const SandToOrbit: NextPage = () => {
                   sizes="60vw"
                   alt="Drawers of a parts cabinet sliding open"
                 />
-                <Caption n="25 b">Somebody labelled all of them.</Caption>
+                <Caption n="27 b">Somebody labelled all of them.</Caption>
               </figure>
               <Plate
                 name="terminal"
                 sizes="60vw"
-                n="25 c"
+                n="27 c"
                 caption="The computer. It counts."
                 alt="A green terminal with a short program in machine language"
               />
@@ -775,12 +837,12 @@ const SandToOrbit: NextPage = () => {
                   sizes="110vw"
                   alt="Five LEDs on a breadboard counting in binary"
                 />
-                <Caption n="25 d">Counting in ones and zeros.</Caption>
+                <Caption n="27 d">Counting in ones and zeros.</Caption>
               </figure>
               <Plate
                 name="shelves"
                 sizes="60vw"
-                n="25 e"
+                n="27 e"
                 caption="The tubes in that box might still be good."
                 alt="Two shelves with books, cardboard boxes, jars of screws and a wooden radio with a lit dial"
               />
@@ -791,21 +853,21 @@ const SandToOrbit: NextPage = () => {
                   sizes="60vw"
                   alt="Parts being pressed into a breadboard"
                 />
-                <Caption n="25 f">
+                <Caption n="27 f">
                   A breadboard, for when it doesn&apos;t have to last.
                 </Caption>
               </figure>
               <Plate
                 name="pegboard"
                 sizes="60vw"
-                n="25 g"
+                n="27 g"
                 caption="The tools hang where they always hang."
                 alt="Hammer, wrenches, screwdrivers and coils of wire on a pegboard"
               />
               <Plate
                 name="notebook"
                 sizes="60vw"
-                n="25 h"
+                n="27 h"
                 caption="The lab book. Nobody gets to borrow it."
                 alt="A lab book, a soldering station and a reel of solder"
               />
@@ -826,14 +888,14 @@ const SandToOrbit: NextPage = () => {
               <Plate
                 name="hello"
                 sizes="(min-width: 1000px) 55vw, 100vw"
-                n="26 a"
+                n="28 a"
                 caption="The first program says hello."
                 alt="A yellow-green text display saying Hello! 20 seconds"
               />
               <Plate
                 name="ball"
                 sizes="(min-width: 1000px) 38vw, 100vw"
-                n="26 b"
+                n="28 b"
                 caption="The second one plays with a ball."
                 alt="A small dark display with a ball bouncing in a frame"
               />
@@ -855,7 +917,7 @@ const SandToOrbit: NextPage = () => {
             <Plate
               name="gates"
               sizes="(min-width: 1000px) 78vw, 100vw"
-              n={28}
+              n={30}
               caption="An adder out of nine gates, one floor above. Orange wires are on."
               alt="The chip editor: nine NAND gates joined by orange and grey wires, a list of the processor's blocks and a supply curve"
               figureClass={s.gates}
@@ -895,7 +957,7 @@ const SandToOrbit: NextPage = () => {
                 still="s-cart-build"
                 alt="A cart is tested on the bench, drives through the garage and carries a parcel; then a drone takes off"
               />
-              <Caption n={29}>From the bench to the floor, and off it.</Caption>
+              <Caption n={31}>From the bench to the floor, and off it.</Caption>
             </figure>
             <div className={s.chain}>
               <Note title="it's all connected">
@@ -922,22 +984,21 @@ const SandToOrbit: NextPage = () => {
               <Plate
                 name="s-drone"
                 sizes="(min-width: 1000px) 60vw, 100vw"
-                n={30}
+                n={32}
                 caption="A drone on its own circuit, indoors, against advice."
                 alt="A small drone hovering in front of the workbench"
               />
               <Plate
                 name="s-poster"
                 sizes="(min-width: 1000px) 36vw, 100vw"
-                n={31}
+                n={33}
                 caption="The first cart, up on a box so the wheels can spin."
                 alt="A small cart with two big wheels on the bench, its wheels off the ground"
               />
               <Note title="bodies">
                 <p>
-                  Cases, frames and arms are made in the body workshop, from
-                  simple shapes that may pass through each other. It&apos;s hard
-                  to do anything wrong there.
+                  Frames and arms come out of the body workshop too, from simple
+                  shapes that may pass through each other.
                 </p>
               </Note>
             </div>

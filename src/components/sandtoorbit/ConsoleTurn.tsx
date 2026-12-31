@@ -108,7 +108,7 @@ const ConsoleTurn: FC = () => {
             </li>
           ))}
         </ol>
-        <Caption n={27}>
+        <Caption n={29}>
           A console on one board, drawn with the game&apos;s own models.
         </Caption>
       </figure>
